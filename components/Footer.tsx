@@ -38,7 +38,7 @@ export function Footer() {
                 "(configura NEXT_PUBLIC_WHATSAPP)"
               )}
             </p>
-            <p>Envíos a todo México · Pago seguro con Mercado Pago</p>
+            <p>Envíos a todo México, calculados por código postal · Pago seguro con Mercado Pago: tarjetas, OXXO y transferencia</p>
           </div>
         </div>
         <p className="mt-8 text-center text-[10px] text-bone-dim/50">

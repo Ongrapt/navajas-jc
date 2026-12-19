@@ -12,9 +12,9 @@ export function VentaMayoreo() {
         <h2 className="mt-2 font-display text-2xl uppercase text-bone sm:text-3xl">Venta por mayoreo</h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-bone-dim">
           ¿Eres distribuidor o compras por volumen? Tenemos precios especiales para pedidos grandes.
-          Modelo M35 — desde 3 docenas · 20% de descuento. Envío gratis por Estafeta (a domicilio o a
-          ocurre) en zonas con cobertura, previa verificación. Cada pedido se cotiza y coordina de
-          forma personalizada.
+          Modelo M35 — desde 3 docenas · 20% de descuento. El envío se cotiza según el destino
+          (a domicilio o a ocurre por Estafeta), porque en zonas distantes sin vía directa el costo
+          varía. Cada pedido se cotiza y coordina de forma personalizada.
         </p>
         {WHATSAPP_MAYOREO ? (
           <a

@@ -275,6 +275,10 @@ export function FormularioPago({
       {colonia && (
         <section className="mt-8 border border-steel-line/70 bg-steel-panel p-5">
           <h2 className="text-xs uppercase tracking-[0.3em] text-brass">Envío</h2>
+          <p className="mt-2 text-xs leading-relaxed text-bone-dim">
+            El envío se cobra aparte. En destinos distantes, donde Estafeta no llega por vía
+            directa, el costo puede ser mayor.
+          </p>
 
           {cotizacionEnvio === "cargando" && (
             <p className="mt-3 text-sm text-bone-dim">Cotizando envío con Estafeta…</p>
@@ -350,8 +354,9 @@ export function FormularioPago({
       >
         {pagando ? "Redirigiendo…" : "Pagar con Mercado Pago"}
       </button>
-      <p className="mt-3 text-center text-[10px] text-bone-dim">
-        Pago protegido. Serás redirigido a Mercado Pago para completar la compra.
+      <p className="mt-3 text-center text-xs text-bone-dim">
+        Pago protegido con Mercado Pago: tarjetas, OXXO y transferencia. Serás redirigido a
+        Mercado Pago para completar la compra.
       </p>
     </main>
   );
