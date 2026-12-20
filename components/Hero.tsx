@@ -28,6 +28,9 @@ export function Hero() {
           Navajas artesanales forjadas pieza por pieza, con más de seis décadas de
           oficio. Precisión, temple y un acabado que se hereda.
         </p>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-bone/90">
+          Venta por docena. Precios más envío, calculado según tu código postal.
+        </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
             href="#catalogo"
