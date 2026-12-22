@@ -19,7 +19,7 @@ export function Catalogo() {
       ))}
 
       {/* Resto de la colección */}
-      <div className="mb-10 mt-20 flex items-end justify-between">
+      <div id="coleccion-m35" className="scroll-mt-24 mb-10 mt-20 flex items-end justify-between">
         <div>
           <p className="text-xs uppercase tracking-[0.4em] text-brass">Catálogo</p>
           <h2 className="mt-2 font-display text-3xl uppercase text-bone sm:text-4xl">

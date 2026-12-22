@@ -23,7 +23,7 @@ export function ProductoCard({ producto }: { producto: Producto }) {
   }
 
   return (
-    <article className="group flex flex-col border border-steel-line/70 bg-steel-panel transition hover:border-brass/60">
+    <article id={producto.slug} className="scroll-mt-24 group flex flex-col border border-steel-line/70 bg-steel-panel transition hover:border-brass/60">
       <div className="aspect-[4/3] w-full border-b border-steel-line/70">
         {producto.imagen ? (
           // eslint-disable-next-line @next/next/no-img-element

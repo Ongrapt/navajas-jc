@@ -41,6 +41,11 @@ export function Footer() {
             <p>Envíos a todo México · Pago seguro con Mercado Pago</p>
           </div>
         </div>
+        <nav aria-label="Atención" className="mt-8 flex flex-wrap justify-center gap-5 text-brass">
+          <a href="/contacto">Contacto</a>
+          <a href="/politica-de-devolucion">Cambios y devoluciones</a>
+          <a href="/politica-de-privacidad">Privacidad</a>
+        </nav>
         <p className="mt-8 text-center text-[10px] text-bone-dim/50">
           Sitio desarrollado por Antoniozone
         </p>

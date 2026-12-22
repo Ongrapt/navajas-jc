@@ -23,7 +23,7 @@ export function NavajaDestacada({ producto }: { producto: Producto }) {
   }
 
   return (
-    <article className="overflow-hidden border border-brass/40 bg-steel-panel">
+    <article id={producto.slug} className="scroll-mt-24 overflow-hidden border border-brass/40 bg-steel-panel">
       <div className="grid md:grid-cols-2">
         <div className="aspect-square md:aspect-auto md:min-h-[420px]">
           {producto.imagen ? (
