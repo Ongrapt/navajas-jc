@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from "node:crypto";
+import { precioPorDocena } from "@/lib/mayoreo";
 import { buscarCP } from "@/lib/codigoPostal";
 import { NextRequest, NextResponse } from "next/server";
 import { MercadoPagoConfig, Preference } from "mercadopago";
@@ -103,6 +104,13 @@ export async function POST(req: NextRequest) {
   // nunca del cliente. Así nadie puede alterar el importe desde el navegador.
   // La medida o su confirmación pendiente se incluye en el
   // título del ítem para que se vea en el panel de Mercado Pago.
+  let docenasM35 = 0;
+  for (const item of entrada) {
+    if (!Number.isSafeInteger(item?.cantidad) || item.cantidad < 1) {
+      return NextResponse.json({ error: "Cantidad inválida." }, { status: 400 });
+    }
+    if (item.slug === "m35") docenasM35 += item.cantidad;
+  }
   const items = [];
   for (const it of entrada) {
     const p = buscarProducto(it?.slug);
@@ -117,15 +125,12 @@ export async function POST(req: NextRequest) {
       );
     }
     const cantidad = it.cantidad;
-    if (!Number.isSafeInteger(cantidad) || cantidad < 1) {
-      return NextResponse.json({ error: "Cantidad inválida." }, { status: 400 });
-    }
     items.push({
       id: p.slug,
       title: `${p.nombre} — ${p.linea} — ${medida}`,
       description: `Medida: ${medida}`,
       quantity: cantidad,
-      unit_price: p.precio / 100, // centavos -> pesos
+      unit_price: precioPorDocena(p, docenasM35) / 100, // centavos -> pesos
       currency_id: "MXN",
     });
   }

@@ -6,8 +6,8 @@ export function Header() {
   const { totalItems, setAbierto } = useCarrito();
   return (
     <header className="sticky top-0 z-40 border-b border-steel-line/70 bg-steel-base/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <a href="/#inicio" className="group leading-none">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:py-4">
+        <a href="/#inicio" className="group w-full leading-none sm:w-auto">
           <span className="block font-display text-lg uppercase tracking-[0.18em] text-bone">
             Navajas Javier Calleros
           </span>
@@ -15,6 +15,7 @@ export function Header() {
             Est. 1955 · Hechas a mano
           </span>
         </a>
+        <a href="/mayoreo" className="text-sm font-semibold text-brass underline underline-offset-4 sm:ml-auto sm:mr-4">Mayoreo</a>
         <button
           onClick={() => setAbierto(true)}
           className="relative rounded-sm border border-steel-line px-4 py-2 text-xs uppercase tracking-[0.2em] text-bone transition hover:border-brass hover:text-brass"

@@ -14,6 +14,7 @@ export function VentaMayoreo() {
           A partir de 3 docenas del modelo M35, obtienes un 20% de descuento en el producto.
           El envío se cobra aparte y se cotiza según el destino y la cobertura disponible.
         </p>
+        <a href="/mayoreo" className="mr-5 mt-6 inline-block text-sm text-brass underline underline-offset-4">Ver precios de mayoreo</a>
         {WHATSAPP_MAYOREO ? (
           <a
             href={`https://wa.me/${WHATSAPP_MAYOREO}?text=${MENSAJE}`}

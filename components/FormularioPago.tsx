@@ -1,5 +1,6 @@
 "use client";
 
+import { cotizarProductos } from "@/lib/mayoreo";
 import { MEDIDA_PENDIENTE } from "@/lib/productos";
 import { useEffect, useState, type ReactNode } from "react";
 import type { ItemCarrito } from "@/components/CarritoProvider";
@@ -16,12 +17,10 @@ const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP;
 // pedido ya armados; el precio final siempre lo recalcula el servidor.
 export function FormularioPago({
   items,
-  totalCentavos,
   titulo = "Finalizar compra",
   children,
 }: {
   items: ItemCarrito[];
-  totalCentavos: number;
   titulo?: string;
   children?: ReactNode; // contenido extra arriba del resumen (ej. selector de medida)
 }) {
@@ -129,6 +128,7 @@ export function FormularioPago({
       items.length > 0
   );
 
+  const { precios, totalCentavos, ahorro } = cotizarProductos(items);
   const totalEnvioCentavos = envioSeleccionado ? Math.round(envioSeleccionado.total * 100) : 0;
   const totalConEnvioCentavos = totalCentavos + totalEnvioCentavos;
 
@@ -144,7 +144,6 @@ export function FormularioPago({
           items: items.map((i) => ({
             slug: i.producto.slug,
             nombre: i.producto.nombre,
-            precio: i.producto.precio,
             cantidad: i.cantidad,
             medida: i.medida,
           })),
@@ -209,15 +208,16 @@ export function FormularioPago({
       <section className="mt-8 border border-steel-line/70 bg-steel-panel p-5">
         <h2 className="text-xs uppercase tracking-[0.3em] text-brass">Tu pedido</h2>
         <ul className="mt-4 space-y-2">
-          {items.map((i) => (
+          {items.map((i, k) => (
             <li key={`${i.producto.slug}-${i.medida}`} className="flex justify-between text-sm text-bone-dim">
               <span>
                 {formatoDocenas(i.cantidad)} de {i.producto.nombre} — {i.medida}
               </span>
-              <span>{precioMXN(i.producto.precio * i.cantidad)}</span>
+              <span>{precioMXN(precios[k] * i.cantidad)}</span>
             </li>
           ))}
         </ul>
+        {ahorro > 0 && <p className="mt-3 text-sm text-brass">Mayoreo M35 · 20% aplicado · Ahorras {precioMXN(ahorro)}</p>}
         <div className="mt-4 space-y-2 border-t border-steel-line/60 pt-4">
           <div className="flex justify-between text-sm text-bone-dim">
             <span>Subtotal</span>

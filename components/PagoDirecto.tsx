@@ -1,5 +1,6 @@
 "use client";
 
+import { cotizarProductos } from "@/lib/mayoreo";
 import { useState } from "react";
 import { SelectorMedida } from "./SelectorMedida";
 import { MEDIDA_PENDIENTE, type Producto } from "@/lib/productos";
@@ -14,9 +15,10 @@ export function PagoDirecto({ producto }: { producto: Producto }) {
   const [cantidad, setCantidad] = useState(1);
 
   const items = [{ producto, medida, cantidad }];
+  const { precios, ahorro } = cotizarProductos(items);
 
   return (
-    <FormularioPago items={items} totalCentavos={producto.precio * cantidad} titulo={`Comprar ${producto.nombre}`}>
+    <FormularioPago items={items} titulo={`Comprar ${producto.nombre}`}>
       <section className="mt-8 flex flex-col gap-5 border border-steel-line/70 bg-steel-panel p-5 sm:flex-row">
         {producto.imagen && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -35,8 +37,11 @@ export function PagoDirecto({ producto }: { producto: Producto }) {
             {producto.precioAnterior && (
               <span className="text-sm text-bone-dim line-through">De {precioMXN(producto.precioAnterior)}</span>
             )}
-            <span className="font-display text-2xl text-bone">{precioMXN(producto.precio)}</span>
+            <span className="font-display text-2xl text-bone">{precioMXN(precios[0])}</span>
             <span className="text-[10px] uppercase tracking-wide text-bone-dim">/ docena (12 piezas)</span>
+            {producto.slug === "m35" && <a href="/mayoreo" className="mt-2 text-sm text-brass underline">
+              {ahorro ? "20% de mayoreo aplicado" : "20% de descuento desde 3 docenas"}
+            </a>}
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4">

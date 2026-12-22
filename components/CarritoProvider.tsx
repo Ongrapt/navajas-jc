@@ -8,7 +8,6 @@ export type ItemCarrito = { producto: Producto; medida: string; cantidad: number
 type CarritoCtx = {
   items: ItemCarrito[];
   totalItems: number;
-  totalCentavos: number;
   abierto: boolean;
   setAbierto: (v: boolean) => void;
   agregar: (p: Producto, medida: string) => void;
@@ -90,11 +89,10 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const vaciar = useCallback(() => setItems([]), []);
 
   const totalItems = items.reduce((s, i) => s + i.cantidad, 0);
-  const totalCentavos = items.reduce((s, i) => s + i.producto.precio * i.cantidad, 0);
 
   return (
     <Ctx.Provider
-      value={{ items, totalItems, totalCentavos, abierto, setAbierto, agregar, quitar, cambiarCantidad, vaciar }}
+      value={{ items, totalItems, abierto, setAbierto, agregar, quitar, cambiarCantidad, vaciar }}
     >
       {children}
     </Ctx.Provider>

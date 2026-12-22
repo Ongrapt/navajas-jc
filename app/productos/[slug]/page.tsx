@@ -84,6 +84,7 @@ export default function Ficha({ params }: Props) {
               <span className="font-display text-2xl">{precioMXN(p.precio)}</span> MXN por docena (12 piezas)
             </p>
             <p className="mt-2 text-sm text-bone-dim">El envío se cotiza aparte según tu código postal y colonia.</p>
+            {p.slug === "m35" && <a href="/mayoreo" className="mt-3 inline-block text-sm text-brass underline">20% de descuento desde 3 docenas · Ver precios</a>}
             <CompraFicha producto={p} />
             <p className="mt-4 text-xs leading-relaxed text-bone-dim">{p.tiempoProduccion}</p>
             <a href="/#catalogo" className="mt-5 inline-block text-sm text-brass hover:underline">← Ver todos los modelos</a>

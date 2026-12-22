@@ -5,7 +5,7 @@ import { useCarrito } from "@/components/CarritoProvider";
 import { FormularioPago } from "@/components/FormularioPago";
 
 export default function CheckoutPage() {
-  const { items, totalCentavos } = useCarrito();
+  const { items } = useCarrito();
 
   if (items.length === 0) {
     return (
@@ -22,5 +22,5 @@ export default function CheckoutPage() {
     );
   }
 
-  return <FormularioPago items={items} totalCentavos={totalCentavos} />;
+  return <FormularioPago items={items} />;
 }
