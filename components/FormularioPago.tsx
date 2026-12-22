@@ -224,11 +224,11 @@ export function FormularioPago({
           </div>
           <div className="flex justify-between text-sm text-bone-dim">
             <span>Envío</span>
-            <span>{envioSeleccionado ? precioMXN(totalEnvioCentavos) : "—"}</span>
+            <span>{envioSeleccionado ? precioMXN(totalEnvioCentavos) : "Por cotizar"}</span>
           </div>
           <div className="flex justify-between text-bone">
             <span className="text-xs uppercase tracking-[0.2em] text-bone-dim">Total</span>
-            <span className="font-display text-lg">{precioMXN(totalConEnvioCentavos)}</span>
+            <span className="font-display text-lg">{envioSeleccionado ? precioMXN(totalConEnvioCentavos) : "Pendiente"}</span>
           </div>
         </div>
       </section>

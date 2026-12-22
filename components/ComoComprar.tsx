@@ -3,11 +3,25 @@ const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP;
 export function ComoComprar() {
   return (
     <section id="como-comprar" className="mx-auto max-w-6xl px-5 py-20">
-      <img
-        src="/fotos/como-comprar.png"
-        alt="Cómo comprar: 1) Elige tu navaja, 2) Completa tus datos y paga seguro con Mercado Pago, 3) Recibe tu pieza. Envío gratis por Estafeta; si no hay cobertura en tu zona, coordinamos por WhatsApp."
-        className="w-full h-auto border border-steel-line/60"
-      />
+      <h2 className="font-display text-3xl uppercase text-bone sm:text-4xl">Cómo comprar</h2>
+      <ol className="mt-7 grid gap-4 md:grid-cols-3">
+        {[
+          ["Elige tu modelo", "Selecciona la medida y agrega al carrito las docenas que necesitas."],
+          ["Cotiza el envío", "Ingresa tu código postal y elige tu colonia para consultar las tarifas de Estafeta disponibles en tu zona."],
+          ["Revisa el total y paga", "Elige el servicio de envío y revisa el total antes de continuar a Mercado Pago."],
+        ].map(([titulo, detalle], indice) => (
+          <li key={titulo} className="border border-steel-line bg-steel-panel p-6">
+            <h3 className="font-display text-lg text-bone">
+              <span className="mr-3 text-brass">0{indice + 1}</span>{titulo}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-bone-dim">{detalle}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-6 text-center text-sm text-bone">
+        <strong className="text-brass">El envío se cobra aparte.</strong>{" "}
+        Si Estafeta no tiene cobertura en tu zona, contáctanos para consultar otras opciones.
+      </p>
       <div className="mt-5 flex justify-center">
         {WHATSAPP ? (
           <a

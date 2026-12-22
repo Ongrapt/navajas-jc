@@ -60,7 +60,7 @@ export function CarritoDrawer() {
         {items.length > 0 && (
           <div className="border-t border-steel-line px-5 py-5">
             <div className="mb-4 flex items-center justify-between">
-              <span className="text-xs uppercase tracking-[0.2em] text-bone-dim">Total</span>
+              <span className="text-xs uppercase tracking-[0.2em] text-bone-dim">Subtotal</span>
               <span className="font-display text-xl text-bone">{precioMXN(totalCentavos)}</span>
             </div>
             <Link
@@ -71,7 +71,7 @@ export function CarritoDrawer() {
               Continuar compra
             </Link>
             <p className="mt-3 text-center text-[10px] text-bone-dim">
-              Elige tu envío y paga de forma segura con Mercado Pago.
+              El envío se calcula aparte según tu código postal y colonia.
             </p>
           </div>
         )}

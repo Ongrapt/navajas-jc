@@ -10,7 +10,7 @@ export function Catalogo() {
   return (
     <section id="catalogo" className="mx-auto max-w-6xl px-5 py-20">
       <div className="mb-10 border border-brass/50 bg-steel-panel px-5 py-3 text-center text-sm text-brass">
-        Venta exclusivamente por docena. Cada precio corresponde a 12 piezas.
+        Venta exclusivamente por docena. Cada precio corresponde a 12 piezas. El envío se cobra aparte.
       </div>
 
       {/* Pieza(s) destacada(s) */}
