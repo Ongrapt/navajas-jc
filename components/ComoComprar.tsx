@@ -6,7 +6,7 @@ export function ComoComprar() {
       <h2 className="font-display text-3xl uppercase text-bone sm:text-4xl">Cómo comprar</h2>
       <ol className="mt-7 grid gap-4 md:grid-cols-3">
         {[
-          ["Elige tu modelo", "Selecciona la medida y agrega al carrito las docenas que necesitas."],
+          ["Elige tu modelo", "Agrega las docenas que necesitas. Puedes elegir la medida ahora o confirmarla por WhatsApp después de pagar."],
           ["Cotiza el envío", "Ingresa tu código postal y elige tu colonia para consultar las tarifas de Estafeta disponibles en tu zona."],
           ["Revisa el total y paga", "Elige el servicio de envío y revisa el total antes de continuar a Mercado Pago."],
         ].map(([titulo, detalle], indice) => (

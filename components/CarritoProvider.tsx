@@ -37,7 +37,7 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const [abierto, setAbierto] = useState(false);
 
   // Cargar de localStorage al montar. Los renglones de un carrito viejo sin
-  // medida (versión anterior) se descartan: la medida ahora es obligatoria.
+  // medida (versión anterior) se descartan: los pedidos sin medida elegida llevan una marca de confirmación pendiente.
   useEffect(() => {
     try {
       const guardado = localStorage.getItem(CLAVE);

@@ -1,27 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { MEDIDAS_DISPONIBLES, type Producto } from "@/lib/productos";
+import { useState } from "react";
+import { SelectorMedida } from "./SelectorMedida";
+import { MEDIDA_PENDIENTE, type Producto } from "@/lib/productos";
 import { precioMXN } from "@/lib/formato";
 import { useCarrito } from "./CarritoProvider";
 import { MarcadorFilo } from "./MarcadorFilo";
 
 export function NavajaDestacada({ producto }: { producto: Producto }) {
   const { agregar } = useCarrito();
-  const [medida, setMedida] = useState("");
-  const [aviso, setAviso] = useState(false); // se intentó agregar sin medida
-  const selectRef = useRef<HTMLSelectElement>(null);
-
-  function manejarAgregar() {
-    if (!medida) {
-      // En vez de bloquear el botón, avisamos y llevamos al selector.
-      setAviso(true);
-      selectRef.current?.focus();
-      return;
-    }
-    agregar(producto, medida);
-  }
-
+  const [medida, setMedida] = useState<string>(MEDIDA_PENDIENTE);
   return (
     <article id={producto.slug} className="scroll-mt-24 overflow-hidden border border-brass/40 bg-steel-panel">
       <div className="grid md:grid-cols-2">
@@ -46,32 +34,7 @@ export function NavajaDestacada({ producto }: { producto: Producto }) {
           <p className="mt-2 text-xs italic text-bone-dim/80">{producto.tiempoProduccion}</p>
 
           <div className="mt-6 max-w-xs">
-            <label className="mb-1 block text-[11px] uppercase tracking-[0.15em] text-bone-dim">
-              Medida (líneas)
-            </label>
-            <select
-              value={medida}
-              ref={selectRef}
-              onChange={(e) => {
-                setMedida(e.target.value);
-                setAviso(false);
-              }}
-              className={`w-full border bg-steel-base px-3 py-2 text-sm text-bone focus:outline-none ${
-                aviso && !medida ? "border-red-400" : "border-steel-line focus:border-brass"
-              }`}
-            >
-              <option value="">Selecciona una medida</option>
-              {MEDIDAS_DISPONIBLES.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-            {!medida && (
-            <p className={`mt-1 text-[11px] ${aviso ? "font-semibold text-red-400" : "text-bone-dim"}`} role={aviso ? "alert" : undefined}>
-              Selecciona una medida para continuar.
-            </p>
-          )}
+            <SelectorMedida medida={medida} onChange={setMedida} />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-6">
@@ -83,7 +46,7 @@ export function NavajaDestacada({ producto }: { producto: Producto }) {
               <span className="text-[10px] uppercase tracking-wide text-bone-dim">/ docena (12 piezas)</span>
             </div>
             <button
-              onClick={manejarAgregar}
+              onClick={() => agregar(producto, medida)}
               className="rounded-sm bg-brass px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-steel-base transition hover:bg-brass-bright disabled:cursor-not-allowed disabled:bg-steel-line disabled:text-bone-dim"
             >
               Agregar al carrito

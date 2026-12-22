@@ -2,7 +2,7 @@ import { createHmac, randomBytes } from "node:crypto";
 import { buscarCP } from "@/lib/codigoPostal";
 import { NextRequest, NextResponse } from "next/server";
 import { MercadoPagoConfig, Preference } from "mercadopago";
-import { buscarProducto, MEDIDAS_DISPONIBLES } from "@/lib/productos";
+import { buscarProducto, MEDIDAS_DISPONIBLES, MEDIDA_PENDIENTE } from "@/lib/productos";
 import { cotizarEstafeta } from "@/lib/skydropx";
 
 // Checkout Pro: creamos una "preferencia" en el servidor y devolvemos el
@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
 
   // IMPORTANTE: los precios se toman del servidor (lib/productos.ts),
   // nunca del cliente. Así nadie puede alterar el importe desde el navegador.
-  // La medida (líneas) no cambia el precio, pero es obligatoria y viaja en el
+  // La medida o su confirmación pendiente se incluye en el
   // título del ítem para que se vea en el panel de Mercado Pago.
   const items = [];
   for (const it of entrada) {
@@ -109,9 +109,10 @@ export async function POST(req: NextRequest) {
     if (!p || (p.oculto && process.env.NODE_ENV !== "development")) {
       return NextResponse.json({ error: "Producto no disponible." }, { status: 400 });
     }
-    if (!it.medida || !MEDIDAS_DISPONIBLES.includes(it.medida as (typeof MEDIDAS_DISPONIBLES)[number])) {
+    const medida = it.medida == null || it.medida === "" ? MEDIDA_PENDIENTE : it.medida;
+    if (medida !== MEDIDA_PENDIENTE && !MEDIDAS_DISPONIBLES.some(m => m === medida)) {
       return NextResponse.json(
-        { error: `Falta elegir la medida para ${p.nombre}.` },
+        { error: `Medida inválida para ${p.nombre}.` },
         { status: 400 }
       );
     }
@@ -121,8 +122,8 @@ export async function POST(req: NextRequest) {
     }
     items.push({
       id: p.slug,
-      title: `${p.nombre} — ${p.linea} — ${it.medida}`,
-      description: `Medida: ${it.medida}`,
+      title: `${p.nombre} — ${p.linea} — ${medida}`,
+      description: `Medida: ${medida}`,
       quantity: cantidad,
       unit_price: p.precio / 100, // centavos -> pesos
       currency_id: "MXN",

@@ -1,5 +1,6 @@
 "use client";
 
+import { MEDIDA_PENDIENTE } from "@/lib/productos";
 import { useEffect, useState, type ReactNode } from "react";
 import type { ItemCarrito } from "@/components/CarritoProvider";
 import { precioMXN, formatoDocenas } from "@/lib/formato";
@@ -238,7 +239,7 @@ export function FormularioPago({
         <h2 className="text-xs uppercase tracking-[0.3em] text-brass">Tus datos</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Campo label="Nombre completo" value={nombre} onChange={setNombre} />
-          <Campo label="Teléfono" value={telefono} onChange={setTelefono} />
+          <Campo label={items.some(i => i.medida === MEDIDA_PENDIENTE) ? "Teléfono con WhatsApp para confirmar la medida" : "Teléfono"} value={telefono} onChange={setTelefono} />
           <Campo label="Correo" value={email} onChange={setEmail} type="email" className="sm:col-span-2" />
           <Campo label="Calle y número" value={calle} onChange={setCalle} className="sm:col-span-2" />
           <Campo

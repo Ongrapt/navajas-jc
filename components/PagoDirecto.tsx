@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MEDIDAS_DISPONIBLES, type Producto } from "@/lib/productos";
+import { SelectorMedida } from "./SelectorMedida";
+import { MEDIDA_PENDIENTE, type Producto } from "@/lib/productos";
 import { precioMXN } from "@/lib/formato";
 import { FormularioPago } from "@/components/FormularioPago";
 
@@ -9,10 +10,10 @@ import { FormularioPago } from "@/components/FormularioPago";
 // y cantidad aquí mismo y paga, sin pasar por el catálogo ni el carrito.
 // No toca el carrito guardado del navegador.
 export function PagoDirecto({ producto }: { producto: Producto }) {
-  const [medida, setMedida] = useState("");
+  const [medida, setMedida] = useState<string>(MEDIDA_PENDIENTE);
   const [cantidad, setCantidad] = useState(1);
 
-  const items = medida ? [{ producto, medida, cantidad }] : [];
+  const items = [{ producto, medida, cantidad }];
 
   return (
     <FormularioPago items={items} totalCentavos={producto.precio * cantidad} titulo={`Comprar ${producto.nombre}`}>
@@ -25,7 +26,7 @@ export function PagoDirecto({ producto }: { producto: Producto }) {
             className="aspect-square w-full rounded-sm object-cover sm:w-40"
           />
         )}
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <p className="text-[11px] uppercase tracking-[0.3em] text-brass">{producto.linea}</p>
           <h2 className="mt-1 font-display text-2xl uppercase text-bone">{producto.nombre}</h2>
           <p className="mt-1 text-xs text-bone-dim">{producto.material}</p>
@@ -38,22 +39,8 @@ export function PagoDirecto({ producto }: { producto: Producto }) {
             <span className="text-[10px] uppercase tracking-wide text-bone-dim">/ docena (12 piezas)</span>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-4">
-            <div>
-              <label className="mb-1 block text-[11px] uppercase tracking-[0.15em] text-bone-dim">Medida</label>
-              <select
-                value={medida}
-                onChange={(e) => setMedida(e.target.value)}
-                className="w-full border border-steel-line bg-steel-base px-3 py-2 text-sm text-bone focus:border-brass focus:outline-none"
-              >
-                <option value="">Elegir</option>
-                {MEDIDAS_DISPONIBLES.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </select>
-            </div>
+          <div className="mt-4 grid grid-cols-1 gap-4">
+            <SelectorMedida medida={medida} onChange={setMedida} />
             <div>
               <label className="mb-1 block text-[11px] uppercase tracking-[0.15em] text-bone-dim">Docenas</label>
               <div className="flex items-center border border-steel-line bg-steel-base">
@@ -77,7 +64,6 @@ export function PagoDirecto({ producto }: { producto: Producto }) {
               </div>
             </div>
           </div>
-          {!medida && <p className="mt-2 text-[11px] text-bone-dim">Elige la medida para poder pagar.</p>}
         </div>
       </section>
     </FormularioPago>

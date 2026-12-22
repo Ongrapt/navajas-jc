@@ -30,8 +30,7 @@ const S705 = "Acero S705, forjado y afilado a mano";
 const TIEMPO_PRODUCCION =
   "Fabricación artesanal por pedido. Tu navaja estará lista en 3 a 5 días hábiles antes del envío.";
 
-// Medida (líneas) que el cliente elige al comprar — obligatoria, mismo precio
-// para las 5 opciones. Se usa en el selector de cada modelo.
+export const MEDIDA_PENDIENTE = "Medida por confirmar por WhatsApp";
 export const MEDIDAS_DISPONIBLES = ["1 línea", "2 líneas", "3 líneas", "4 líneas", "5 líneas"] as const;
 export type MedidaSeleccionable = (typeof MEDIDAS_DISPONIBLES)[number];
 
