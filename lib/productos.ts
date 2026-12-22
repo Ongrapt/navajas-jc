@@ -3,7 +3,7 @@
 //
 // REVISA ANTES DE PUBLICAR:
 //  • precio: en CENTAVOS.
-//  • medida: los tamaños son de RELLENO. Pon las medidas reales.
+//  • Las líneas se suman a la medida base de una pulgada en todos los modelos.
 //  • imagen: apuntan a /public/fotos/navaja-<slug>.jpg (los nombres reales
 //    de tus archivos). Ajusta la línea "imagen" si renombras algo.
 //  • patentado: true marca la Cobra como pieza destacada y aparte.
@@ -25,6 +25,7 @@ export type Producto = {
   precioAnterior?: number; // lo calcula precioVigente(); se muestra tachado (no llenar a mano)
 };
 
+const MEDIDA = "1 pulgada más 1 a 5 líneas · Doble filo";
 const M35 = "Acero M35, forjado y afilado a mano";
 const S705 = "Acero S705, forjado y afilado a mano";
 const TIEMPO_PRODUCCION =
@@ -40,9 +41,9 @@ export const productos: Producto[] = [
     nombre: "Cobra",
     linea: "Modelo Patentado",
     precio: 300000,
-    medida: "1 pulgada",
+    medida: MEDIDA,
     material: S705,
-    descripcion: "De curva pronunciada y ataque envolvente, golpea como el reptil que le da nombre. Forjada a mano en acero S705, templada para un filo agresivo y duradero.",
+    descripcion: "La hoja nace fuera del centro y dibuja una S que recuerda la silueta de una cobra vista de frente. Este modelo patentado se forja en acero S705.",
     imagen: "/fotos/navaja-cobra.jpg",
     patentado: true,
     tiempoProduccion: TIEMPO_PRODUCCION,
@@ -52,9 +53,9 @@ export const productos: Producto[] = [
     nombre: "Destripadora",
     linea: "Línea Clásica",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "De filo profundo y agresivo, concebida para el desgarre certero. Forjada y templada a mano para sostener el corte pelea tras pelea.",
+    descripcion: "La Destripadora tiene una base ancha y una curva interior profunda. El perfil se estrecha de forma marcada en el tramo superior.",
     imagen: "/fotos/navaja-destripadora.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },
@@ -63,9 +64,9 @@ export const productos: Producto[] = [
     nombre: "Bayoneta",
     linea: "Línea Clásica",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "De perfil recto y firme, privilegia la entrada directa y la penetración certera. Forjada a mano y templada para conservar el filo.",
+    descripcion: "La Bayoneta se reconoce por su perfil casi recto. La hoja forma una silueta triangular con una ligera inclinación hacia la punta.",
     imagen: "/fotos/navaja-bayoneta.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },
@@ -74,9 +75,9 @@ export const productos: Producto[] = [
     nombre: "Cola de Rata",
     linea: "Línea Heritage",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "Afinada hacia la punta, concentra la fuerza en un extremo fino y penetrante. Acero trabajado a mano con temple controlado para máxima resistencia.",
+    descripcion: "La Cola de Rata cambia de dirección a media altura. Ese ángulo separa la base corta del tramo superior, más fino y alargado.",
     imagen: "/fotos/navaja-cola-de-rata.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },
@@ -85,9 +86,9 @@ export const productos: Producto[] = [
     nombre: "Especial Jalón",
     linea: "Línea Heritage",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "Diseñada para el corte de jalón: su perfil acompaña el movimiento natural del gallo para un tajo limpio y profundo. Forjada y afilada a mano, pieza por pieza.",
+    descripcion: "La Especial Jalón tiene una curva interior corta junto a la base. A partir de ahí, la hoja sigue una línea inclinada hasta la punta.",
     imagen: "/fotos/navaja-especial-jalon.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },
@@ -96,9 +97,9 @@ export const productos: Producto[] = [
     nombre: "Especial Calleros",
     linea: "Línea Heritage",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "El modelo insignia: la síntesis de setenta años de oficio en una sola navaja. Balance y temple que han ganado peleas por generaciones.",
+    descripcion: "La Especial Calleros es el modelo insignia del taller. Su contorno exterior redondeado se prolonga en una curva continua desde la base.",
     imagen: "/fotos/navaja-especial-calleros.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },
@@ -107,9 +108,9 @@ export const productos: Producto[] = [
     nombre: "Guadaña",
     linea: "Línea Maestra",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "Inspirada en la hoz: su curva amplia ejecuta un corte de barrido, largo y limpio. Acero trabajado a mano con temple preciso para un filo que perdura.",
+    descripcion: "La Guadaña toma su nombre de su parecido con una hoz. El arco amplio de la hoja se aprecia de perfil, desde el arranque hasta la punta.",
     imagen: "/fotos/navaja-guadana.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },
@@ -118,9 +119,9 @@ export const productos: Producto[] = [
     nombre: "M35",
     linea: "Línea Maestra",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "Forjada en acero M35 de alta velocidad, reconocido por su dureza y retención de filo excepcionales. Tratamiento térmico de precisión y acabado a mano.",
+    descripcion: "El modelo M35 lleva el nombre del acero con el que se forja. Su silueta combina una base redondeada con una curva larga que se afina gradualmente.",
     imagen: "/fotos/navaja-m35.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },
@@ -129,9 +130,9 @@ export const productos: Producto[] = [
     nombre: "Media Luna",
     linea: "Línea Maestra",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "De curva equilibrada, une alcance y control en un solo perfil. Forjada pieza por pieza y templada para mantener el filo.",
+    descripcion: "En la Media Luna, los dos bordes de la hoja dibujan una silueta de creciente. La transición entre la base y la curva es suave.",
     imagen: "/fotos/navaja-media-luna.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },
@@ -140,9 +141,9 @@ export const productos: Producto[] = [
     nombre: "Taconuda",
     linea: "Línea Maestra",
     precio: 230000,
-    medida: "1 pulgada con 1 hasta 5 líneas",
+    medida: MEDIDA,
     material: M35,
-    descripcion: "Su tacón reforzado le da cuerpo y equilibrio en la base, para un montaje firme y un golpe con respaldo. Hecha a mano con el cuidado de tres generaciones.",
+    descripcion: "La Taconuda se distingue por el tacón que sobresale en la base de la hoja. Sobre ese detalle se levanta un perfil curvo y estrecho.",
     imagen: "/fotos/navaja-taconuda.jpg",
     tiempoProduccion: TIEMPO_PRODUCCION,
   },

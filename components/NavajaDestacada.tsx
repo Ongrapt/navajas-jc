@@ -16,7 +16,9 @@ export function NavajaDestacada({ producto }: { producto: Producto }) {
         <div className="aspect-square md:aspect-auto md:min-h-[420px]">
           {producto.imagen ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={producto.imagen} alt={producto.nombre} className="h-full w-full object-cover" />
+            <a href={`/productos/${producto.slug}`} className="block h-full" aria-label={`Ver ficha de ${producto.nombre}`}>
+              <img src={producto.imagen} alt={producto.nombre} className="h-full w-full object-cover" />
+            </a>
           ) : (
             <MarcadorFilo etiqueta={producto.nombre} />
           )}
@@ -26,10 +28,12 @@ export function NavajaDestacada({ producto }: { producto: Producto }) {
             ◆ Modelo Patentado
           </span>
           <h3 className="mt-5 font-display text-4xl uppercase tracking-wide text-bone sm:text-5xl">
-            {producto.nombre}
+            <a href={`/productos/${producto.slug}`} className="hover:text-brass">{producto.nombre}</a>
           </h3>
           <p className="mt-2 text-xs uppercase tracking-[0.2em] text-brass">{producto.material}</p>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-bone-dim">{producto.descripcion}</p>
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-bone-dim">{producto.descripcion}{" "}
+            <a href={`/productos/${producto.slug}`} className="inline-block text-xs text-brass underline underline-offset-4">Ver ficha →</a>
+          </p>
           <p className="mt-3 text-xs text-bone-dim">Medida: {producto.medida}</p>
           <p className="mt-2 text-xs italic text-bone-dim/80">{producto.tiempoProduccion}</p>
 

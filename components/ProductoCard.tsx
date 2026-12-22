@@ -15,16 +15,22 @@ export function ProductoCard({ producto }: { producto: Producto }) {
       <div className="aspect-[4/3] w-full border-b border-steel-line/70">
         {producto.imagen ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={producto.imagen} alt={producto.nombre} className="h-full w-full object-cover" />
+          <a href={`/productos/${producto.slug}`} className="block h-full" aria-label={`Ver ficha de ${producto.nombre}`}>
+              <img src={producto.imagen} alt={producto.nombre} className="h-full w-full object-cover" />
+            </a>
         ) : (
           <MarcadorFilo etiqueta={producto.nombre} />
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <span className="text-[10px] uppercase tracking-[0.3em] text-brass">{producto.linea}</span>
-        <h3 className="mt-2 font-display text-xl uppercase tracking-wide text-bone">{producto.nombre}</h3>
+        <h3 className="mt-2 font-display text-xl uppercase tracking-wide text-bone">
+            <a href={`/productos/${producto.slug}`} className="hover:text-brass">{producto.nombre}</a>
+          </h3>
         <p className="mt-1 text-xs text-bone-dim">{producto.medida} · {producto.material}</p>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-bone-dim/90">{producto.descripcion}</p>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-bone-dim/90">{producto.descripcion}{" "}
+            <a href={`/productos/${producto.slug}`} className="inline-block text-xs text-brass underline underline-offset-4">Ver ficha →</a>
+          </p>
         <p className="mt-3 text-[11px] italic leading-relaxed text-bone-dim/70">{producto.tiempoProduccion}</p>
 
         <div className="mt-4">

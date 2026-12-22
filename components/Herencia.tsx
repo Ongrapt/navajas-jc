@@ -19,11 +19,8 @@ export function Herencia() {
             comportamiento íntimo del acero.
           </p>
           <p>
-            Cada navaja se forja pieza por pieza en acero M35, con matriz de
-            cobalto al 5% que resiste el calor de la fricción, y un
-            tratamiento térmico digital que sitúa cada filo en el punto exacto
-            de dureza: 64 a 66 HRC. Ni tan blando que se doble, ni tan frágil
-            que se quiebre. El balance perfecto entre dureza y resistencia.
+            Forjamos y afilamos a mano cada pieza. Usamos acero M35 en nueve modelos
+            y acero S705 en la Cobra, nuestro diseño patentado. Todos son de doble filo.
           </p>
           <p>No vendemos misterio. Vendemos precisión que se hereda.</p>
         </div>

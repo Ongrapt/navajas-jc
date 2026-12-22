@@ -15,10 +15,10 @@ const anteriores = {
   "/como-comprar": "/#como-comprar",
   "/quienes-somos": "/#herencia",
   "/carrito": "/checkout",
-  "/navaja-cobra": "/#cobra",
-  "/productos/navaja-cobra1": "/#cobra",
-  "/productos/12-navajas-m35-destripadora": "/#destripadora",
-  "/productos/navaja-javier-calleros-taconuda": "/#taconuda",
+  "/navaja-cobra": "/productos/cobra",
+  "/productos/navaja-cobra1": "/productos/cobra",
+  "/productos/12-navajas-m35-destripadora": "/productos/destripadora",
+  "/productos/navaja-javier-calleros-taconuda": "/productos/taconuda",
 };
 
 /** @type {import('next').NextConfig} */

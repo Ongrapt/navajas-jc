@@ -9,7 +9,8 @@ const imagen = {
   alt: "Forja artesanal de Navajas Javier Calleros",
 };
 
-export function paginaPublica(ruta: string, titulo: string, description: string): Metadata {
+export function paginaPublica(ruta: string, titulo: string, description: string, foto?: string): Metadata {
+  const portada = foto ? { url: sitio + foto, alt: titulo } : imagen;
   const url = sitio + ruta;
   const title = ruta === "/" ? titulo : `${titulo} | ${nombre}`;
   return {
@@ -18,9 +19,9 @@ export function paginaPublica(ruta: string, titulo: string, description: string)
     alternates: { canonical: url },
     openGraph: {
       type: "website", locale: "es_MX", siteName: nombre,
-      url, title, description, images: [imagen],
+      url, title, description, images: [portada],
     },
-    twitter: { card: "summary_large_image", title, description, images: [imagen] },
+    twitter: { card: "summary_large_image", title, description, images: [portada] },
   };
 }
 

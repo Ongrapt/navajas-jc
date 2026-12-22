@@ -7,7 +7,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-steel-line/70 bg-steel-base/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <a href="#inicio" className="group leading-none">
+        <a href="/#inicio" className="group leading-none">
           <span className="block font-display text-lg uppercase tracking-[0.18em] text-bone">
             Navajas Javier Calleros
           </span>
