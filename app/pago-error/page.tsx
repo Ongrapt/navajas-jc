@@ -1,4 +1,7 @@
+import { paginaDePago } from "@/lib/seo";
 import Link from "next/link";
+
+export const metadata = paginaDePago("Pago no completado");
 
 export default function Error() {
   return (

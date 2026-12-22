@@ -1,6 +1,11 @@
+import { paginaPublica } from "@/lib/seo";
 import { Atencion } from "@/components/Atencion";
 
-export const metadata = { title: "Devoluciones | Navajas Javier Calleros" };
+export const metadata = paginaPublica(
+  "/politica-de-devolucion",
+  "Cambios y devoluciones",
+  "Consulta cómo solicitar un cambio o devolución, qué datos del pedido incluir y cómo reportar un paquete dañado o incompleto."
+);
 
 export default function Devoluciones() {
   return (

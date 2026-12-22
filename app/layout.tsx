@@ -1,3 +1,4 @@
+import { sitio } from "@/lib/seo";
 import { Medicion } from "@/components/Medicion";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -5,9 +6,8 @@ import { CarritoProvider } from "@/components/CarritoProvider";
 import { BotonWhatsappFlotante } from "@/components/BotonWhatsappFlotante";
 
 export const metadata: Metadata = {
-  title: "Navajas Javier Calleros — Navajas artesanales desde 1955",
-  description:
-    "Navajas artesanales para gallos, forjadas a mano. Tradición familiar desde 1955. Tienda en línea con pago seguro.",
+  metadataBase: new URL(sitio),
+  title: "Navajas Javier Calleros",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,11 @@
+import { paginaPublica } from "@/lib/seo";
 import { Atencion } from "@/components/Atencion";
 
-export const metadata = { title: "Contacto | Navajas Javier Calleros" };
+export const metadata = paginaPublica(
+  "/contacto",
+  "Contacto",
+  "Contacta al taller de Navajas Javier Calleros por correo o WhatsApp para consultar el estado de tu pedido, envío o devolución."
+);
 
 export default function Contacto() {
   const numero = process.env.NEXT_PUBLIC_WHATSAPP;

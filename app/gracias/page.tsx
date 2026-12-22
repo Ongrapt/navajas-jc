@@ -1,8 +1,11 @@
+import { paginaDePago } from "@/lib/seo";
 import { createHmac } from "node:crypto";
 import Link from "next/link";
 
 import { cookies } from "next/headers";
 import { MercadoPagoConfig, Payment } from "mercadopago";
+
+export const metadata = paginaDePago("Confirmación del pago");
 
 export const dynamic = "force-dynamic";
 

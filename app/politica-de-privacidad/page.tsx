@@ -1,6 +1,11 @@
+import { paginaPublica } from "@/lib/seo";
 import { Atencion } from "@/components/Atencion";
 
-export const metadata = { title: "Privacidad | Navajas Javier Calleros" };
+export const metadata = paginaPublica(
+  "/politica-de-privacidad",
+  "Privacidad",
+  "Conoce cómo Navajas Javier Calleros utiliza tus datos para gestionar pedidos, pagos y envíos, y cómo solicitar su corrección o eliminación."
+);
 
 export default function Privacidad() {
   return (
