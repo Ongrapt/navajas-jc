@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buscarProducto } from "@/lib/productos";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function PruebaPage() {
+  if (process.env.NODE_ENV !== "development") notFound();
   const producto = buscarProducto("prueba");
 
   if (!producto) {

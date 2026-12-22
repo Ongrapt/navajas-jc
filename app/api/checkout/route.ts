@@ -1,4 +1,5 @@
-import { randomBytes } from "crypto";
+import { createHmac, randomBytes } from "node:crypto";
+import { buscarCP } from "@/lib/codigoPostal";
 import { NextRequest, NextResponse } from "next/server";
 import { MercadoPagoConfig, Preference } from "mercadopago";
 import { buscarProducto, MEDIDAS_DISPONIBLES } from "@/lib/productos";
@@ -15,6 +16,7 @@ type EnvioEntrada = {
   municipio: string;
   colonia: string;
   servicioCodigo: string;
+  totalCentavos: number;
 };
 type CompradorEntrada = {
   nombre: string;
@@ -79,7 +81,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Petición inválida." }, { status: 400 });
   }
 
-  const entrada = body.items ?? [];
+  if (!Array.isArray(body?.items) || !body.comprador || !body.envio) {
+    return NextResponse.json({ error: "Se requieren carrito, comprador y envío." }, { status: 400 });
+  }
+  const c = body.comprador;
+  const direccion = typeof c.cp === "string" && /^\d{5}$/.test(c.cp) && buscarCP(c.cp);
+  if (![c.nombre, c.telefono, c.email, c.calle, c.colonia, c.estado, c.municipio].every(
+    valor => typeof valor === "string" && valor.trim()
+  ) || !direccion || direccion.estado !== c.estado || direccion.municipio !== c.municipio ||
+    !direccion.colonias.includes(c.colonia) || body.envio.cp !== c.cp ||
+    body.envio.estado !== c.estado || body.envio.municipio !== c.municipio ||
+    body.envio.colonia !== c.colonia) {
+    return NextResponse.json({ error: "Revisa los datos del comprador y la dirección de envío." }, { status: 400 });
+  }
+  const entrada = body.items;
   if (entrada.length === 0) {
     return NextResponse.json({ error: "El carrito está vacío." }, { status: 400 });
   }
@@ -90,9 +105,9 @@ export async function POST(req: NextRequest) {
   // título del ítem para que se vea en el panel de Mercado Pago.
   const items = [];
   for (const it of entrada) {
-    const p = buscarProducto(it.slug);
-    if (!p) {
-      return NextResponse.json({ error: `Producto no encontrado: ${it.slug}` }, { status: 400 });
+    const p = buscarProducto(it?.slug);
+    if (!p || (p.oculto && process.env.NODE_ENV !== "development")) {
+      return NextResponse.json({ error: "Producto no disponible." }, { status: 400 });
     }
     if (!it.medida || !MEDIDAS_DISPONIBLES.includes(it.medida as (typeof MEDIDAS_DISPONIBLES)[number])) {
       return NextResponse.json(
@@ -100,7 +115,10 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-    const cantidad = Math.max(1, Math.floor(Number(it.cantidad) || 1));
+    const cantidad = it.cantidad;
+    if (!Number.isSafeInteger(cantidad) || cantidad < 1) {
+      return NextResponse.json({ error: "Cantidad inválida." }, { status: 400 });
+    }
     items.push({
       id: p.slug,
       title: `${p.nombre} — ${p.linea} — ${it.medida}`,
@@ -111,7 +129,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // Envío (opcional): igual que con los productos, el precio NUNCA se toma
+  // Envío obligatorio: igual que con los productos, el precio NUNCA se toma
   // del navegador — se vuelve a cotizar con Skydropx en el servidor y se usa
   // el precio de la opción elegida solo si sigue existiendo.
   if (body.envio) {
@@ -135,7 +153,8 @@ export async function POST(req: NextRequest) {
       );
     }
     const opcion = cotizacion.opciones.find((o) => o.codigo === servicioCodigo);
-    if (!opcion) {
+    if (!opcion || !Number.isFinite(opcion.total) || opcion.total <= 0 ||
+        Math.round(opcion.total * 100) !== body.envio.totalCentavos) {
       return NextResponse.json(
         { error: "El costo de envío cambió o ya no está disponible. Vuelve a verificar tu código postal." },
         { status: 409 }
@@ -150,39 +169,15 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // Datos del comprador (nombre, teléfono, correo y dirección) del formulario
-  // de checkout — se mandan a Mercado Pago en payer.address y
-  // shipments.receiver_address para que la dirección quede registrada con el
-  // pedido, no solo el correo.
-  let payer: ReturnType<typeof construirPayerYEnvio>["payer"] | undefined;
-  let shipments: ReturnType<typeof construirPayerYEnvio>["shipments"] | undefined;
-  if (body.comprador) {
-    const { nombre, telefono, email, calle, cp, colonia, estado, municipio } = body.comprador;
-    if (!nombre || !email || !calle || !cp || !colonia || !estado || !municipio) {
-      return NextResponse.json({ error: "Faltan datos del comprador." }, { status: 400 });
-    }
-    ({ payer, shipments } = construirPayerYEnvio({
-      nombre,
-      telefono,
-      email,
-      calle,
-      cp,
-      colonia,
-      estado,
-      municipio,
-    }));
-  }
+  const { payer, shipments } = construirPayerYEnvio(c);
+  const hoy = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  const referencia = `NJC-${hoy}-${randomBytes(4).toString("hex").toUpperCase()}`;
+  const total = items.reduce((sum, item) => sum + Math.round(item.unit_price * 100) * item.quantity, 0);
 
   const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   // Mercado Pago exige https en back_urls.success para poder usar auto_return.
   // En desarrollo local (http://localhost) lo omitimos para no romper la preferencia.
   const esHttps = site.startsWith("https://");
-
-  // Número de pedido único (external_reference). Mercado Pago lo devuelve en
-  // cada pago y en cada notificación, así se puede relacionar el payment_id
-  // con el pedido. Formato: NJC-AAAAMMDD-XXXXXXXX
-  const hoy = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-  const externalReference = `NJC-${hoy}-${randomBytes(4).toString("hex").toUpperCase()}`;
 
   try {
     const client = new MercadoPagoConfig({ accessToken: token });
@@ -190,8 +185,10 @@ export async function POST(req: NextRequest) {
     const result = await preference.create({
       body: {
         items,
-        ...(payer ? { payer } : {}),
-        ...(shipments ? { shipments } : {}),
+        payer,
+        shipments,
+        external_reference: referencia,
+        ...(esHttps ? { notification_url: `${site}/api/webhooks/mercadopago?source_news=webhooks` } : {}),
         back_urls: {
           success: `${site}/gracias`,
           pending: `${site}/pago-pendiente`,
@@ -199,14 +196,15 @@ export async function POST(req: NextRequest) {
         },
         ...(esHttps ? { auto_return: "approved" as const } : {}),
         statement_descriptor: "NAVAJAS JC",
-        external_reference: externalReference,
-        // Webhooks: Mercado Pago avisa aquí cada cambio de estado del pago.
-        // Solo con https (Mercado Pago no puede llamar a localhost).
-        ...(esHttps ? { notification_url: `${site}/api/webhooks/mercadopago?source_news=webhooks` } : {}),
       },
     });
 
-    return NextResponse.json({ init_point: result.init_point, pedido: externalReference });
+    const respuesta = NextResponse.json({ init_point: result.init_point, pedido: referencia });
+    const firma = createHmac("sha256", token).update(`pedido:${referencia}:${total}`).digest("hex");
+    respuesta.cookies.set("pedido_jc", JSON.stringify({ referencia, total, firma }), {
+      httpOnly: true, secure: esHttps, sameSite: "lax", path: "/gracias", maxAge: 86400,
+    });
+    return respuesta;
   } catch (e) {
     console.error("Error creando preferencia MP:", e);
     return NextResponse.json(

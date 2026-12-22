@@ -40,6 +40,7 @@ export function FormularioPago({
   );
   const [envioSeleccionado, setEnvioSeleccionado] = useState<OpcionEnvio | null>(null);
 
+  const [reintento, setReintento] = useState(0);
   const [pagando, setPagando] = useState(false);
   const [errorPago, setErrorPago] = useState<string | null>(null);
 
@@ -93,6 +94,13 @@ export function FormularioPago({
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data: ResultadoCotizacion) => {
         if (cancelado) return;
+        if (data.disponible) {
+          data.opciones = data.opciones.filter(o => o.codigo && Number.isFinite(o.total) && o.total > 0);
+          if (!data.opciones.length) {
+            setCotizacionEnvio("error");
+            return;
+          }
+        }
         setCotizacionEnvio(data);
         // Preseleccionamos la opción más barata para no obligar a pensar de más.
         if (data.disponible && data.opciones.length > 0) setEnvioSeleccionado(data.opciones[0]);
@@ -103,7 +111,7 @@ export function FormularioPago({
     return () => {
       cancelado = true;
     };
-  }, [cp, colonia, direccionCP]);
+  }, [cp, colonia, direccionCP, reintento]);
 
   const hayOpcionesEnvio = typeof cotizacionEnvio === "object" && cotizacionEnvio.disponible;
   const sinCobertura = typeof cotizacionEnvio === "object" && !cotizacionEnvio.disponible;
@@ -116,7 +124,7 @@ export function FormularioPago({
       calle.trim() &&
       direccionCP &&
       colonia &&
-      (!hayOpcionesEnvio || envioSeleccionado) &&
+      hayOpcionesEnvio && envioSeleccionado &&
       items.length > 0
   );
 
@@ -124,6 +132,7 @@ export function FormularioPago({
   const totalConEnvioCentavos = totalCentavos + totalEnvioCentavos;
 
   async function pagar() {
+    if (!datosCompletos || pagando) return;
     setPagando(true);
     setErrorPago(null);
     try {
@@ -160,12 +169,14 @@ export function FormularioPago({
                   municipio: direccionCP.municipio,
                   colonia,
                   servicioCodigo: envioSeleccionado.codigo,
+                  totalCentavos: totalEnvioCentavos,
                 },
               }
             : {}),
         }),
       });
       const data = await res.json();
+      if (res.status === 409) setReintento(n => n + 1);
       if (!res.ok || !data.init_point) {
         throw new Error(data.error || "No se pudo iniciar el pago.");
       }
@@ -282,8 +293,10 @@ export function FormularioPago({
 
           {cotizacionEnvio === "error" && (
             <p className="mt-3 text-sm text-oxblood">
-              No pudimos cotizar el envío ahora mismo. Puedes continuar y de todas formas
-              coordinamos el envío contigo.
+              No pudimos cotizar el envío.{" "}
+              <button type="button" className="underline" onClick={() => setReintento(n => n + 1)}>
+                Volver a intentar
+              </button>
             </p>
           )}
 

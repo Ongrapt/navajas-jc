@@ -13,7 +13,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.navajasjaviercalle
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = buscarProducto(params.slug);
-  if (!p) return { title: "Producto no encontrado" };
+  if (!p || p.oculto) return { title: "Producto no encontrado" };
 
   // Vista previa al pegar el link en WhatsApp / Facebook.
   const titulo = `${p.nombre} — ${precioMXN(p.precio)} la docena`;
@@ -38,6 +38,6 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 
 export default function PagarPage({ params }: { params: { slug: string } }) {
   const producto = buscarProducto(params.slug);
-  if (!producto) notFound();
+  if (!producto || producto.oculto) notFound();
   return <PagoDirecto producto={producto} />;
 }

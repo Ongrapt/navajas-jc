@@ -1,3 +1,4 @@
+import { Medicion } from "@/components/Medicion";
 import type { Metadata } from "next";
 import "./globals.css";
 import { CarritoProvider } from "@/components/CarritoProvider";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <BotonWhatsappFlotante />
         </CarritoProvider>
+        <Medicion />
       </body>
     </html>
   );
