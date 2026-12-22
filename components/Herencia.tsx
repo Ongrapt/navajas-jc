@@ -13,16 +13,17 @@ export function Herencia() {
         </div>
         <div className="space-y-4 text-sm leading-relaxed text-bone-dim">
           <p>
-            Lo que empezó en 1955 como un taller familiar es hoy una casa que
-            fusiona el saber artesanal con la metalurgia más avanzada. Tres
-            generaciones perfeccionando el forjado a mano y entendiendo el
-            comportamiento íntimo del acero.
+            En 1955 comenzó la historia de nuestro taller familiar. Tres generaciones
+            de la familia Calleros han compartido el oficio de trabajar el acero a mano.
+            El apellido de la casa también da nombre a una de nuestras piezas, la Especial Calleros.
           </p>
           <p>
             Forjamos y afilamos a mano cada pieza. Usamos acero M35 en nueve modelos
             y acero S705 en la Cobra, nuestro diseño patentado. Todos son de doble filo.
           </p>
-          <p>No vendemos misterio. Vendemos precisión que se hereda.</p>
+          <a className="inline-block text-sm text-brass underline underline-offset-4" href="/productos/especial-calleros">
+            Conoce la Especial Calleros
+          </a>
         </div>
       </div>
     </section>

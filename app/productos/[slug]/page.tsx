@@ -89,6 +89,34 @@ export default function Ficha({ params }: Props) {
             <a href="/#catalogo" className="mt-5 inline-block text-sm text-brass hover:underline">← Ver todos los modelos</a>
           </div>
         </article>
+        <section aria-labelledby="oficio" className="mt-12 grid gap-8 border-t border-steel-line pt-9 md:grid-cols-2 md:gap-12">
+          <div>
+            <p className="text-xs uppercase tracking-[0.24em] text-brass">Taller familiar · Desde 1955</p>
+            <h2 id="oficio" className="mt-3 font-display text-2xl uppercase text-bone">Tres generaciones de oficio</h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-bone-dim">
+              En la familia Calleros seguimos forjando y afilando cada pieza a mano.
+              {" "}{p.patentado
+                ? "La Cobra es la única pieza de esta colección que elaboramos en acero S705."
+                : "La colección reúne nueve modelos en acero M35. Comparten la medida base y el doble filo. Lo que cambia de uno a otro es la forma de la hoja."}
+            </p>
+            <a href="/#herencia" className="mt-4 inline-block text-sm text-brass underline underline-offset-4">Nuestra historia</a>
+          </div>
+          <div className="text-sm text-bone">
+            <h2 className="mb-3 font-display text-2xl uppercase">Preguntas sobre tu pedido</h2>
+            {[
+              ["¿Qué significan las líneas?", "Se suman a la pulgada de base. Por ejemplo, si eliges 2 líneas, la medida será una pulgada más 2 líneas. El precio por docena es el mismo para las cinco medidas."],
+              ["¿Puedo confirmar la medida después?", "Sí. Deja seleccionada la opción de confirmar después de comprar. Te contactaremos por WhatsApp antes de fabricar tu pedido."],
+              ["¿Los 3 a 5 días hábiles incluyen la entrega?", "Son los días de elaboración en el taller. El tiempo de traslado se suma después y depende del destino y del servicio de envío."],
+              ["¿Cómo consulto el costo de envío?", "En el formulario de compra, ingresa tu código postal y selecciona tu colonia. Verás las tarifas disponibles y el total antes de pagar."],
+            ].map(([pregunta, respuesta]) => (
+              <details key={pregunta} className="border-b border-steel-line py-3">
+                <summary className="cursor-pointer leading-relaxed hover:text-brass">{pregunta}</summary>
+                <p className="mt-2 leading-relaxed text-bone-dim">{respuesta}</p>
+              </details>
+            ))}
+            <a className="mt-4 inline-block text-brass underline underline-offset-4" href="/contacto">Consultar al taller</a>
+          </div>
+        </section>
       </main>
       <Footer />
       <CarritoDrawer />
