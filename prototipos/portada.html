@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Memoria de la forja · Javier Calleros</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#100f0e;color:#fff5e6;font:15px Arial,sans-serif;--gold:#e6b37c;--line:#ffffff30;--pad:5vw;--serif:'Bodoni Moda',Georgia,serif}button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer}button{background:none;border:none;padding:0}a:hover,button:hover{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+header,nav,.tools,.chapter,.controls,footer,.caption{display:flex;align-items:center;justify-content:space-between}header{padding:19px var(--pad);border-bottom:1px solid var(--line);position:relative;z-index:3;background:#0e0d0c}.brand{font:500 25px/1.2 var(--serif);letter-spacing:-1px;text-align:center}.brand small,.kicker,.caption,.chapter,footer,.menu{font:10px/1.5 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}.brand small{display:block;font-size:9px;letter-spacing:.43em;margin-top:4px;color:var(--gold)}
+nav{gap:3vw;font-size:14px}nav button{color:var(--gold)}.tools{gap:1.5rem}.shop{border:1px solid #e6b37c88;color:var(--gold);padding:12px 19px;font-size:13px}.shop span{margin-left:1em}.menu{display:none}
+main{max-width:1920px;margin:auto}figure{margin:0;position:relative;background:black;overflow:hidden}img{width:100%;display:block;height:auto}.intro{position:absolute;top:6%;width:100%;text-align:center;animation:enter .9s ease both}.kicker{color:var(--gold);display:flex;gap:18px;justify-content:center;align-items:center}.kicker:after,.kicker:before{content:'';width:38px;height:1px;background:currentColor;opacity:.6}
+h1,h2{margin:0;font:500 6.3vw/1.2 var(--serif);letter-spacing:-.055em}h1{margin-top:.7vw;font-size:min(6.3vw,121px);text-shadow:0 2px 15px #000}em{color:#f5be84}.caption{position:absolute;bottom:5%;left:var(--pad);color:#f0e2d2;letter-spacing:.11em;gap:15px;text-shadow:0 1px 5px black}.caption button{display:grid;place-items:center;width:40px;height:40px;border:1px solid #fff7;border-radius:50%;font-size:21px;background:#100f0e88}
+.story{display:grid;grid-template-columns:1fr 1.2fr auto;gap:5vw;align-items:center;padding:40px var(--pad);border-top:1px solid var(--line);background:linear-gradient(115deg,#211b16,#131211 50%)}h2{font-size:clamp(29px,3vw,55px);margin-top:10px;letter-spacing:-.035em}.chapter{justify-content:flex-start;gap:10px;color:var(--gold)}.chapter span{opacity:.55}.story p{font:17px/1.65 Georgia,serif;color:#e4dbd1;margin:0;max-width:52ch}.controls{gap:10px}.controls button,dialog button{width:46px;height:46px;border-radius:50%;border:1px solid #e6b37c88;font-size:23px}.controls button:hover{background:#edbc83;color:#151311}.rail{display:flex;gap:6px;margin-bottom:14px}.rail i{height:2px;flex:1;background:#fff3}.rail .current{background:#f5af65}
+footer{border-top:1px solid var(--line);padding:24px var(--pad);color:#c5b8aa}footer a{color:var(--gold)}dialog{padding:0;width:min(96vw,165vh);max-width:none;background:#100f0e;color:white;border:1px solid var(--line)}dialog::backdrop{background:#080705f5}dialog button{top:10px;right:10px;position:absolute;background:#111}dialog img{max-height:82vh;object-fit:contain}dialog p{margin:16px 20px;font-size:14px;line-height:1.5}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;width:100%;background:#151311;padding:24px;gap:24px;border-bottom:1px solid var(--line)}nav.open{display:flex;flex-direction:column}.story{grid-template-columns:1fr auto;gap:16px}.story p{grid-column:1/-1;grid-row:2}.kicker{font-size:9px}.controls button{width:38px;height:38px}.rail{margin-bottom:8px}}
+@media(max-width:650px){header{padding:15px var(--pad)}.brand{font-size:20px}.brand small{font-size:8px}.tools{gap:13px}.shop{padding:9px;font-size:12px}.shop span{display:none}figure{display:flex;flex-direction:column;background:#100f0e}.intro{position:static;padding:32px 0 20px}h1{font-size:9.2vw;margin-top:12px}.caption{position:static;padding:12px var(--pad);font-size:9px;justify-content:start;letter-spacing:.07em;gap:10px}.caption button{width:32px;height:32px;font-size:17px}.story{padding:26px var(--pad)}.story p{font-size:16px}.chapter{font-size:9px}h2{font-size:clamp(23px,6.6vw,36px)}footer{letter-spacing:.08em;font-size:9px;gap:16px;flex-wrap:wrap}.kicker{gap:10px;letter-spacing:.12em}.kicker:before,.kicker:after{width:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+figure{touch-action:pan-y pinch-zoom}
+figure img{aspect-ratio:16/9;object-fit:contain}
+.caption{position:static;padding:12px var(--pad);justify-content:start;background:#100f0e}
+nav #era{color:inherit}
+nav #era:hover{color:var(--gold)}
+@media(min-width:851px) and (max-width:1050px){nav{gap:14px;font-size:12px}.shop{padding:10px}}
+.rail{gap:4px} .rail i{min-width:12px}
+@media(max-width:650px){figure img{aspect-ratio:auto;height:auto}dialog{width:96vw}dialog p{font-size:13px}}
+@media(min-width:651px){figure img{height:min(56.25vw,82vh);width:100%;object-fit:contain}}
+.story p{white-space:pre-line;max-width:65ch}
+@media(min-width:851px){.story{grid-template-columns:1fr 1.7fr auto;gap:3vw}}
+.caption{flex-wrap:wrap}.caption a{margin-left:auto;color:var(--gold);padding:9px 12px;border:1px solid #e6b37c88}
+@media(max-width:650px){.caption a{width:100%;text-align:center;font-size:12px}}
+</style>
+<header>
+<a class="brand" href="#inicio">Javier Calleros<small>Navajas · 1955</small></a>
+<nav id="nav"><button id="history">Nuestra historia</button><button id="era">Una nueva era</button><a href="https://www.navajasjaviercalleros.com.mx/#como-comprar">Cómo comprar</a><a href="https://www.navajasjaviercalleros.com.mx/mayoreo">Mayoreo</a><a href="https://www.navajasjaviercalleros.com.mx/contacto">Contacto</a></nav>
+<div class="tools"><button class="menu" aria-controls="nav" aria-expanded="false">Menú</button><a class="shop" href="https://www.navajasjaviercalleros.com.mx/#catalogo">Ver catálogo <span>↗</span></a></div>
+</header>
+<main id="inicio">
+<figure>
+<div class="intro"><div class="kicker">Tres generaciones · Desde 1955</div><h1>Memoria <em>de la forja</em></h1></div>
+<img src="../public/fotos/forja.jpg" width="1920" height="1080" alt="Recreación de la forja con piezas al rojo vivo sobre el yunque">
+<figcaption class="caption"><button id="zoom" aria-label="Ampliar imagen">⛶</button><span>Recreación del taller · Hornos actuales</span><a id="cobra" data-scene="1" href="Cobra.html" hidden>Descubrir Cobra →</a><a data-scene="2" href="https://www.navajasjaviercalleros.com.mx/productos/cola-de-rata" hidden>Ver Cola de Rata →</a>
+<a data-scene="3" href="https://www.navajasjaviercalleros.com.mx/productos/bayoneta" hidden>Ver Bayoneta →</a>
+<a data-scene="3" href="https://www.navajasjaviercalleros.com.mx/productos/media-luna" hidden>Ver Media Luna →</a></figcaption>
+</figure>
+<section class="story" id="historia" aria-label="Historia del taller" aria-live="polite">
+<div><div class="chapter">Javier Calleros &nbsp; <b>01</b><span>/ 04</span></div><h2>El taller de don Javier</h2></div>
+<p>Navajas Javier Calleros es un taller familiar mexicano fundado en 1955. Durante tres generaciones hemos mantenido el mismo oficio de forjar y afilar cada navaja a mano, pieza por pieza.
+
+Entre nuestros modelos de acero M35 está la Especial Calleros, que lleva nuestro apellido. La Cobra, diseño patentado de la casa, la forjamos en acero S705.
+
+Más de siete décadas después, el filo sigue saliendo de las manos de la familia Calleros.</p>
+<div><div class="rail" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i></div><div class="controls"><button aria-label="Parte anterior">←</button><button aria-label="Parte siguiente">→</button></div></div>
+</section>
+</main>
+<footer><span>Javier Calleros · México</span><a href="https://www.navajasjaviercalleros.com.mx/#catalogo">Recorrer la colección ↗</a></footer>
+<dialog aria-label="La forja"><button aria-label="Cerrar">×</button><img alt="Detalle de la recreación"><p>La fragua y el yunque se recrearon de memoria. Los hornos corresponden a los que se usan hoy.</p></dialog>
+<script>
+const $=s=>document.querySelector(s),story=$('.story'),menu=$('.menu'),nav=$('nav'),dialog=$('dialog');
+const photo=$('figure img'),caption=$('.caption span');
+const chapters=[
+  {title:$('h2').textContent,body:$('.story p').textContent,src:photo.src,alt:photo.alt,caption:caption.textContent,detail:$('dialog p').textContent},
+  {title:'Una nueva era',body:'De frente, de lado y en detalle. Tres vistas del acero revelan los cambios de perfil, las curvas y las huellas del acabado a mano.',src:'una-nueva-era.jpg',alt:'Una nueva era en navajas de alto rendimiento. Tres vistas en blanco y negro.',caption:'El acero en detalle · Tres perspectivas',detail:'Una nueva era en navajas de alto rendimiento'},
+  {title:'Cola de Rata',body:'Cuatro piezas sobre el yunque, con la fragua al fondo. La luz recorre los bordes y deja ver el cambio de ángulo que distingue a este modelo.',src:'cola-de-rata.jpg',alt:'Recreación del modelo Cola de Rata con cuatro piezas sobre un yunque junto al martillo.',caption:'Cola de Rata · Recreación del taller',detail:'Cola de Rata · Cuatro piezas sobre el yunque.'},
+  {title:'Dos siluetas',body:'La Bayoneta y la Media Luna, vistas de perfil. Las líneas de luz siguen el contorno de cada pieza y muestran el contraste entre la recta y el arco.',src:'perfiles.png',alt:'Diseñadas para cada estilo. Bayoneta, perfil angular y directo. Media Luna, curvatura profunda y envolvente.',caption:'Bayoneta y Media Luna · Vista lateral',detail:'Bayoneta y Media Luna · Diseñadas para cada estilo.'}
+];
+const routes=['#inicio','#era','#cola-de-rata','#dos-siluetas'];
+let index=0;
+function show(n){
+ index=(n+chapters.length)%chapters.length;
+ const item=chapters[index];
+ $('.chapter b').textContent='0'+(index+1);
+ $('h2').textContent=item.title;
+ $('.story p').textContent=item.body;
+ photo.src=item.src;photo.alt=item.alt;
+ photo.width=[1920,1024,1195,1080][index];photo.height=[1080,572,896,579][index];
+ caption.textContent=item.caption;
+ $('.intro').hidden=index!==0;document.querySelectorAll('[data-scene]').forEach(a=>a.hidden=Number(a.dataset.scene)!==index);
+ if(location.hash!==routes[index])history.replaceState(null,'',routes[index]);
+ document.querySelectorAll('.rail i').forEach((i,j)=>i.classList.toggle('current',j===index));
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   for(const e of [photo,$('h2'),$('.story p')])e.animate([{opacity:0},{opacity:1}],{duration:420});
+}
+let start;
+photo.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+photo.addEventListener('touchend',e=>{
+ if(!start)return;
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+ if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1));
+ start=null;
+});
+$('#era').onclick=()=>{toggle(false);show(1);window.scrollTo(0,0)};
+$('.controls button').onclick=()=>show(index-1);$('.controls button:last-child').onclick=()=>show(index+1);
+function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',on)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));$('#history').onclick=()=>{toggle(false);show(0);story.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);if(!dialog.open&&e.key==='ArrowRight')show(index+1);if(!dialog.open&&e.key==='ArrowLeft')show(index-1)});
+$('#zoom').onclick=()=>{
+ $('dialog img').src=photo.src;
+ $('dialog img').alt=photo.alt;
+ $('dialog p').textContent=chapters[index].detail;
+ dialog.setAttribute('aria-label',chapters[index].title);
+ dialog.showModal()
+};$('dialog button').onclick=()=>dialog.close();
+function restore(){
+ const n=routes.indexOf(location.hash);
+ if(n>=0){show(n);window.scrollTo(0,0)}
+}
+$('.brand').onclick=e=>{e.preventDefault();toggle(false);show(0);window.scrollTo(0,0)};
+window.addEventListener('hashchange',restore);
+window.addEventListener('load',restore);
+</script>
+</html>

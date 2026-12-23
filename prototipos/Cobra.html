@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cobra · Una nueva era | Javier Calleros</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&display=swap');
+*{box-sizing:border-box}body{--oro:#edbc85;--linea:#efe4d333;--serif:'Bodoni Moda',Georgia,serif;background:#100f0e;color:#fff5e6;margin:0;font:15px/1.55 Arial,sans-serif}a,button{color:inherit;cursor:pointer;text-decoration:none;font:inherit}button{background:none;border:0;padding:0}a:hover,button:hover{color:var(--oro)}:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+header,aside,figcaption,.row,dialog div{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{padding:18px 5vw;border-bottom:1px solid var(--linea)}header>a:first-child{font:24px/1.2 var(--serif);text-align:center;letter-spacing:-1px}small,.label,figcaption,aside{font:10px/1.6 Arial,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--oro)}small{display:block;font-size:9px;letter-spacing:.4em;margin-top:4px}header>a:last-child{font-size:14px;color:var(--oro)}
+main{max-width:1460px;margin:auto;padding:4vw 5vw;display:grid;grid-template-columns:1.17fr 1fr;align-items:center;gap:6vw}
+figure{margin:0;min-width:0}#zoom{position:relative;display:block;width:100%;background:#070706;cursor:zoom-in}#zoom span{position:absolute;top:15px;right:15px;border-radius:50%;border:1px solid #fff8;background:#1119;width:40px;line-height:38px;font-size:23px}
+img{display:block;width:100%;object-fit:contain}#photo{aspect-ratio:1}figcaption{margin-top:13px;color:#dbcec0}#number{color:var(--oro)}h1{font:500 clamp(70px,8.8vw,140px)/1.15 var(--serif);letter-spacing:-.065em;margin:8px 0 18px}
+h2{font:italic 500 clamp(24px,2.4vw,36px)/1.25 var(--serif);color:var(--oro);margin:0}
+p{max-width:49ch;color:#ddd3c7;font:18px/1.65 Georgia,serif;margin:18px 0}
+aside{border-block:1px solid var(--linea);padding:17px 0;justify-content:start;flex-wrap:wrap;margin:26px 0 30px}aside span+span{border-left:1px solid var(--linea);padding-left:15px}
+.row{justify-content:start;gap:10px}.thumb{width:19%;max-width:92px;padding:3px;border:1px solid transparent}.thumb img{aspect-ratio:1;object-fit:cover}.thumb[aria-pressed=true]{border-color:var(--oro)}.thumb:hover{border-color:white}
+.arrow{font-size:22px;line-height:40px;width:42px;border-radius:50%;border:1px solid var(--linea);flex-shrink:0}.row .arrow{margin-left:auto}
+footer{border-top:1px solid var(--linea);padding:22px 5vw;color:var(--oro);text-align:center}dialog{border:none;padding:0;color:white;background:#100f0e;max-width:96vw;max-height:96dvh;width:min(1100px,96vw)}dialog::backdrop{background:#050403f5}dialog img{height:76dvh}dialog div{padding:10px 15px}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:14px;padding:22px 5vw 32px}header>a:first-child{font-size:19px}header>a:last-child{font-size:12px}article{display:contents}article>.label{grid-row:1}h1{grid-row:2;margin:-8px 0 0;font-size:60px}figure{grid-row:3}.row{grid-row:4;margin-bottom:15px}aside,p{margin:0}p{font-size:16px}aside{gap:9px;font-size:9px}aside span+span{padding-left:9px}figcaption{font-size:9px}.row{gap:5px}.thumb{max-width:70px}.arrow{width:36px;line-height:34px}}
+</style>
+<header><a href="portada.html">Javier Calleros<small>Navajas · 1955</small></a><a href="portada.html#era">← Una nueva era</a></header>
+<main>
+<figure><button id="zoom" aria-label="Ampliar imagen"><img id="photo" src="cobra-yunque.jpg" alt="Cobra sobre el yunque"><span>⛶</span></button>
+<figcaption aria-live="polite"><span id="caption">Sobre el yunque</span><span id="number">01 / 04</span></figcaption></figure>
+<article>
+<div class="label">Una nueva era &nbsp; / &nbsp; Diseño patentado</div>
+<h1>Cobra</h1>
+<h2>La firma de la casa</h2>
+<p>Vista de frente, la hoja dibuja una S. Nace fuera del centro y se curva como la silueta de una cobra erguida. De ahí viene su nombre.</p>
+<p>En el taller de la familia Calleros, la Cobra tiene un lugar especial. Es el único modelo de la colección actual que forjamos en acero S705.</p>
+<aside><span>Acero S705</span><span>Hecha a mano</span><span>México</span></aside>
+<div class="row" aria-label="Galería de la Cobra">
+<button class="thumb" aria-pressed="true"><img src="cobra-yunque.jpg" alt="Sobre el yunque"></button>
+<button class="thumb"><img src="cobra-proceso.jpg" alt="En el banco de trabajo"></button>
+<button class="thumb"><img src="cobra-perfil.jpg" alt="El perfil de la Cobra"></button>
+<button class="thumb"><img src="cobra-firma.jpg" alt="La firma Javier Calleros"></button>
+<button class="arrow" aria-label="Imagen siguiente">→</button>
+</div>
+</article>
+</main>
+<footer style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px 40px"><a href="portada.html#era">← Volver a Una nueva era</a><a href="https://www.navajasjaviercalleros.com.mx/productos/cobra">Ver ficha de Cobra ↗</a><a href="https://www.navajasjaviercalleros.com.mx/#catalogo">Ver catálogo ↗</a></footer>
+<dialog aria-label="Cobra ampliada"><img alt=""><div><button class="arrow" aria-label="Anterior">←</button><button id="close">Cerrar ×</button><button class="arrow" aria-label="Siguiente">→</button></div></dialog>
+<script>
+const $=q=>document.querySelector(q),buttons=[...document.querySelectorAll('.thumb')],box=$('dialog'),photo=$('#photo');
+let index=0;
+function choose(i){
+ index=(i+buttons.length)%buttons.length;
+ const thumb=buttons[index].querySelector('img');
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
+ for(const img of [photo,$('dialog img')]){
+  img.src=thumb.src;img.alt='Cobra · '+thumb.alt;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.25},{opacity:1}],{duration:300});
+ }
+ $('#caption').textContent=thumb.alt;$('#number').textContent='0'+(index+1)+' / 04';
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+$('.row .arrow').onclick=$('dialog button:last-child').onclick=()=>choose(index+1);
+$('dialog button').onclick=()=>choose(index-1);
+$('#zoom').onclick=()=>box.showModal();$('#close').onclick=()=>box.close();
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')choose(index-1);if(e.key==='ArrowRight')choose(index+1)});
+for(const el of [photo,$('dialog img')]){
+ let start;
+ el.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+ el.ontouchend=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))choose(index+(dx<0?1:-1));start=null};
+}
+choose(0)
+</script>
+</html>
