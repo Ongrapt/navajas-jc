@@ -14,15 +14,7 @@ export function Header() {
       }}
     >
       <div className="marco flex items-center justify-between gap-2 py-4">
-        <a href="/#inicio" className="flex items-center gap-2" onClick={() => setMenu(false)}>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 48 40"
-            className="solo-claro hidden w-11 text-brass sm:block"
-            fill="currentColor"
-          >
-            <path d="M1 10h24V6h22v9h-6l-7 6v6l8 5v4H13v-4l8-5v-5C11 21 5 18 1 10Z" />
-          </svg>
+        <a href="/#inicio" className="text-center" onClick={() => setMenu(false)}>
           <span>
             <span className="block font-display text-lg leading-tight tracking-tight sm:text-2xl">
               Javier Calleros

@@ -73,42 +73,15 @@ export function Hero() {
     <section
       id="inicio"
       aria-label="Galería del taller"
-      className="fragua relative mx-auto max-w-[1920px]"
+      className="mx-auto max-w-[1920px]"
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") mover(-1);
         if (e.key === "ArrowRight") mover(1);
       }}
     >
-      <div className="relato solo-claro">
-        <p className="etiqueta">Taller familiar · México · 1955</p>
-        <h1 key={i} className="entrada" aria-live="polite">
-          {i === 0 ? (
-            <>
-              Acero <br />
-              forjado <br />
-              <em>a mano.</em>
-            </>
-          ) : (
-            escena.titulo
-          )}
-        </h1>
-        <p className="max-w-sm leading-relaxed text-bone-dim">{escena.texto}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-5">
-          {escena.enlaces.map(([url, label], n) => (
-            <a
-              key={url}
-              href={url}
-              className={n ? "text-sm font-semibold underline underline-offset-4" : "accion"}
-            >
-              {label}
-              {!n && <span className="ml-4 text-lg">↗</span>}
-            </a>
-          ))}
-        </div>
-      </div>
       <div
         id="era"
-        className="vista relative scroll-mt-32 bg-black"
+        className="relative scroll-mt-32 bg-black"
         onTouchStart={(e) => {
           start.current = e.touches.length === 1 ? e.touches[0] : null;
         }}
@@ -123,8 +96,8 @@ export function Hero() {
         <div
           className={
             i === 0
-              ? "solo-oscuro entrada pointer-events-none relative z-10 bg-steel-base py-6 text-center sm:absolute sm:inset-x-0 sm:top-[6%] sm:bg-transparent sm:py-0"
-              : "solo-oscuro sr-only"
+              ? "titulo-forja entrada pointer-events-none relative z-10 bg-steel-base py-6 text-center sm:absolute sm:inset-x-0 sm:top-[6%] sm:bg-transparent sm:py-0"
+              : "sr-only"
           }
         >
           <p className="etiqueta">Tres generaciones · Desde 1955</p>
@@ -134,9 +107,9 @@ export function Hero() {
         </div>
         <Foto src={"/fotos/" + escena.foto} alt={escena.pie} clase="aspect-video" />
       </div>
-      <div className="pie-foto marco flex flex-wrap items-center justify-between gap-3 py-4">
+      <div className="marco flex flex-wrap items-center justify-between gap-3 py-4">
         <p className="text-xs text-bone-dim">{escena.pie}</p>
-        <div className="solo-oscuro flex gap-4">
+        <div className="flex gap-4">
           {escena.enlaces.map(([url, label]) => (
             <a key={url} href={url} className="text-sm text-brass hover:underline">
               {label} →
@@ -144,9 +117,9 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <div className="controles border-y border-steel-line bg-gradient-to-r from-[#241d17] to-steel-base">
-        <div className="controles marco grid grid-cols-[1fr_auto] items-center gap-5 py-7 lg:grid-cols-[1fr_1.7fr_auto] lg:gap-12">
-          <div className="solo-oscuro">
+      <div className="border-y border-steel-line bg-gradient-to-r from-[var(--inicio-degradado)] to-steel-base">
+        <div className="marco grid grid-cols-[1fr_auto] items-center gap-5 py-7 lg:grid-cols-[1fr_1.7fr_auto] lg:gap-12">
+          <div>
             <p className="etiqueta">Javier Calleros · 0{i + 1} / 04</p>
             <h2 className="mt-2 font-display text-2xl sm:text-4xl" aria-live="polite">
               {escena.titulo}
@@ -154,11 +127,11 @@ export function Hero() {
           </div>
           <p
             key={i}
-            className="solo-oscuro entrada col-span-full row-start-2 whitespace-pre-line font-serif text-lg leading-relaxed text-bone-dim lg:col-span-1 lg:row-start-1 lg:col-start-2"
+            className="entrada col-span-full row-start-2 whitespace-pre-line font-serif text-lg leading-relaxed text-bone-dim lg:col-span-1 lg:row-start-1 lg:col-start-2"
           >
             {escena.texto}
           </p>
-          <div className="flechas flex gap-2">
+          <div className="flex gap-2">
             {[-1, 1].map((d) => (
               <button
                 key={d}
