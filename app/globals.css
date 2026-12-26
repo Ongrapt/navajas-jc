@@ -3,6 +3,14 @@
 @tailwind utilities;
 
 :root {
+  --base: 16 15 14;
+  --panel: 30 27 24;
+  --line: 69 59 51;
+  --bone: 255 245 230;
+  --dim: 202 190 177;
+  --brass: 237 188 133;
+  --bright: 255 207 153;
+  --oxblood: 255 166 158;
   color-scheme: dark;
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -10,13 +18,13 @@
 
 html,
 body {
-  background-color: #100f0e;
-  color: #fff5e6;
+  background-color: rgb(var(--base));
+  color: rgb(var(--bone));
 }
 
 ::selection {
-  background: #c39a4e;
-  color: #100f0e;
+  background: rgb(var(--brass));
+  color: rgb(var(--base));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -41,7 +49,7 @@ body {
   }
 }
 :focus-visible {
-  outline: 2px solid #edbc85;
+  outline: 2px solid rgb(var(--brass));
   outline-offset: 3px;
 }
 html:has(dialog[open]) {
@@ -72,5 +80,138 @@ html:has(dialog[open]) {
       animation-timeline: view();
       animation-range: entry 0% entry 22%;
     }
+  }
+}
+
+html[data-tema="claro"] {
+  --base: 248 246 239;
+  --panel: 238 234 224;
+  --line: 201 200 191;
+  --bone: 25 39 45;
+  --dim: 72 87 92;
+  --brass: 184 57 13;
+  --bright: 144 43 9;
+  --oxblood: 153 42 33;
+  color-scheme: light;
+  --font-display: "Archivo", "Inter", system-ui, sans-serif;
+}
+html[data-tema="claro"] .solo-oscuro,
+html:not([data-tema="claro"]) .solo-claro {
+  display: none;
+}
+html[data-tema="claro"] .font-display,
+html[data-tema="claro"] .titulo,
+html[data-tema="claro"] .fragua h1 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+html[data-tema="claro"] em {
+  font-style: normal;
+}
+html[data-tema="claro"] .etiqueta {
+  font: 700 0.7rem/1.6 monospace;
+  letter-spacing: 0.14em;
+}
+html[data-tema="claro"] .etiqueta::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  border-top: 3px solid currentColor;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+html[data-tema="claro"] .fragua {
+  display: grid;
+  grid-template-columns: 36% 61%;
+  gap: 3%;
+  align-items: center;
+  padding-block: clamp(32px, 4vw, 72px);
+  border-bottom: 1px solid #adb4b2;
+}
+html[data-tema="claro"] .fragua h1 {
+  margin: 22px 0;
+  font: 900 clamp(56px, 6vw, 94px)/0.95 var(--font-display);
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+}
+html[data-tema="claro"] .fragua em {
+  color: #b8390d;
+}
+html[data-tema="claro"] .vista > button {
+  background: #141312;
+}
+html[data-tema="claro"] .vista img {
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+html[data-tema="claro"] .fragua .accion {
+  background: #bd3b0b;
+}
+html[data-tema="claro"] .fragua .accion:hover {
+  background: #922a07;
+}
+@media (max-width: 960px) {
+  .fragua br {
+    display: none;
+  }
+  html[data-tema="claro"] .fragua h1 {
+    font-size: clamp(42px, 10vw, 76px);
+    margin: 16px 0;
+  }
+  .fragua .relato > p {
+    max-width: 40rem;
+  }
+}
+
+html[data-tema="claro"] .fragua {
+  width: 90%;
+  max-width: 1350px;
+  grid-template-rows: 1fr auto;
+  row-gap: 12px;
+}
+html[data-tema="claro"] .relato {
+  grid-row: span 2;
+}
+html[data-tema="claro"] .pie-foto {
+  width: 100%;
+  padding: 0;
+}
+html[data-tema="claro"] .controles {
+  display: contents;
+}
+html[data-tema="claro"] .flechas {
+  grid-area: 2/2;
+  justify-self: end;
+}
+html[data-tema="claro"] .pie-foto {
+  grid-area: 2/2;
+  min-height: 44px;
+  padding-right: 105px;
+}
+html[data-tema="claro"] .flechas button {
+  border-radius: 0;
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 960px) {
+  html[data-tema="claro"] .fragua {
+    grid-template-columns: 100%;
+    grid-template-rows: auto;
+  }
+  html[data-tema="claro"] :is(.flechas, .pie-foto) {
+    grid-area: 3/1;
+  }
+  html[data-tema="claro"] .relato {
+    grid-row: auto;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 370px) {
+  header .marco {
+    width: 96%;
+    gap: 3px;
+  }
+  header .font-display {
+    font-size: 15px;
   }
 }

@@ -1,27 +1,24 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         steel: {
-          base: "#100f0e",
-          panel: "#1e1b18",
-          line: "#453b33",
+          base: "rgb(var(--base) / <alpha-value>)",
+          panel: "rgb(var(--panel) / <alpha-value>)",
+          line: "rgb(var(--line) / <alpha-value>)",
         },
         bone: {
-          DEFAULT: "#fff5e6",
-          dim: "#cabeb1",
+          DEFAULT: "rgb(var(--bone) / <alpha-value>)",
+          dim: "rgb(var(--dim) / <alpha-value>)",
         },
         brass: {
-          DEFAULT: "#edbc85",
-          bright: "#ffcf99",
+          DEFAULT: "rgb(var(--brass) / <alpha-value>)",
+          bright: "rgb(var(--bright) / <alpha-value>)",
         },
-        oxblood: "#ffa69e",
+        oxblood: "rgb(var(--oxblood) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
