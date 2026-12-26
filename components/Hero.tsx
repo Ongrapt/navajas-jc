@@ -80,7 +80,8 @@ export function Hero() {
       }}
     >
       <div
-        className="relative bg-black"
+        id="era"
+        className="relative scroll-mt-32 bg-black"
         onTouchStart={(e) => {
           start.current = e.touches.length === 1 ? e.touches[0] : null;
         }}
