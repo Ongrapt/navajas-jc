@@ -17,12 +17,12 @@ export default function Historia() {
         <div className="mx-auto max-w-3xl py-12 text-center">
           <p className="etiqueta">México · Desde 1955</p>
           <h1 className="titulo my-5">
-            Memoria <em className="text-brass">de la forja</em>
+            La familia <em className="text-brass">Calleros</em>
           </h1>
           <p className="font-serif text-lg leading-relaxed text-bone-dim">
-            Navajas Javier Calleros es un taller familiar mexicano fundado en 1955. Tres generaciones de
-            la familia Calleros han mantenido el mismo oficio de forjar y afilar cada navaja a mano,
-            pieza por pieza.
+            En 1955, don Javier Calleros fundó en México el taller que lleva su nombre.
+            Tres generaciones después, en nuestra familia seguimos forjando y afilando
+            cada navaja a mano, pieza por pieza.
           </p>
         </div>
         <figure>
@@ -33,25 +33,25 @@ export default function Historia() {
             alt="Recreación de la fragua y el yunque del taller de don Javier"
           />
           <figcaption className="mt-3 text-sm text-bone-dim">
-            Recreación basada en recuerdos del antiguo taller. Los hornos corresponden al taller actual.
+            Recreamos la fragua y el yunque de memoria. Los hornos son los que usamos hoy.
           </figcaption>
         </figure>
         <div className="mx-auto my-14 max-w-3xl">
           {[
             [
               "1955",
-              "El taller de don Javier",
-              "De aquel taller ya desaparecido, la familia recuerda la fragua y el yunque. Sin fotografías del lugar, esos recuerdos dieron forma a la imagen que abre esta historia.",
+              "La fragua y el yunque",
+              "Cuando pensamos en don Javier, lo primero que nos viene a la memoria es la fragua de su taller y, junto a ella, el yunque. Allí empezó nuestra historia familiar con el acero. Allí nació también el oficio que don Javier nos dejó.",
             ],
             [
               "Tres generaciones",
-              "El apellido de la casa",
-              "Entre nuestros modelos de acero M35 está la Especial Calleros, que lleva nuestro apellido. La Cobra, diseño patentado de la casa, la forjamos en acero S705.",
+              "De una mano a otra",
+              "En nuestra familia, aprender el oficio ha sido aprender a mirar y a sentir el acero. A reconocer la forma que va tomando la pieza sobre el yunque y a saber cuándo el filo está listo. Es un aprendizaje que, desde los tiempos de don Javier, ha pasado de una generación a la siguiente.",
             ],
             [
               "Hoy",
-              "El oficio continúa",
-              "Más de siete décadas después, el filo sigue saliendo de las mismas manos, las de la familia.",
+              "Nuestro apellido en cada pieza",
+              "Hoy trabajamos en otro espacio, con los hornos que se ven en la imagen. Seguimos haciendo la Especial Calleros en acero M35, el modelo que lleva nuestro apellido. Y también hemos creado diseños propios como La Cobra, en acero S705, con su característica curva en forma de S.",
             ],
           ].map(([fecha, titulo, cuerpo]) => (
             <section
@@ -65,6 +65,9 @@ export default function Historia() {
               </div>
             </section>
           ))}
+          <p className="mb-8 border-t border-steel-line pt-8 font-display text-2xl text-brass">
+            Más de siete décadas después, el filo sigue saliendo de las mismas manos. Las de la familia.
+          </p>
           <a href="/#catalogo" className="text-brass underline underline-offset-4">
             Recorrer la colección →
           </a>

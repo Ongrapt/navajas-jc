@@ -16,7 +16,7 @@ export function Herencia() {
           Tres generaciones <em className="text-brass">de oficio</em>
         </h2>
         <p className="mb-6 max-w-md font-serif text-lg leading-relaxed text-bone-dim">
-          Más de siete décadas después, el filo sigue saliendo de las mismas manos, las de la familia.
+          Don Javier nos dejó un oficio que seguimos practicando en familia. En cada pieza, desde la forja hasta el afilado, están las manos de los Calleros.
         </p>
         <a href="/historia" className="text-brass underline underline-offset-4">
           Conoce nuestra historia →
