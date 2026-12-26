@@ -1,31 +1,72 @@
 "use client";
 
+import { useState } from "react";
 import { useCarrito } from "./CarritoProvider";
 
 export function Header() {
   const { totalItems, setAbierto } = useCarrito();
+  const [menu, setMenu] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-steel-line/70 bg-steel-base/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:py-4">
-        <a href="/#inicio" className="group w-full leading-none sm:w-auto">
-          <span className="block font-display text-lg uppercase tracking-[0.18em] text-bone">
-            Navajas Javier Calleros
+    <header
+      className="sticky top-0 z-40 border-b border-steel-line bg-steel-base/95 backdrop-blur"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setMenu(false);
+      }}
+    >
+      <div className="marco flex items-center justify-between gap-2 py-4">
+        <a href="/#inicio" className="text-center" onClick={() => setMenu(false)}>
+          <span className="block font-display text-lg leading-tight tracking-tight sm:text-2xl">
+            Javier Calleros
           </span>
-          <span className="block text-[10px] uppercase tracking-[0.4em] text-brass">
-            Est. 1955 · Hechas a mano
+          <span className="block text-[8px] uppercase tracking-[0.33em] text-brass sm:text-[10px]">
+            Navajas · 1955
           </span>
         </a>
-        <a href="/mayoreo" className="text-sm font-semibold text-brass underline underline-offset-4 sm:ml-auto sm:mr-4">Mayoreo</a>
-        <button
-          onClick={() => setAbierto(true)}
-          className="relative rounded-sm border border-steel-line px-4 py-2 text-xs uppercase tracking-[0.2em] text-bone transition hover:border-brass hover:text-brass"
+        <nav
+          id="menu"
+          aria-label="Principal"
+          onClick={() => setMenu(false)}
+          className={`${menu ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col items-center gap-6 border-b border-steel-line bg-steel-base py-6 text-sm lg:static lg:flex lg:flex-row lg:border-none lg:bg-transparent lg:py-0`}
         >
-          Carrito
-          {totalItems > 0 && (
-            <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brass px-1 text-[11px] font-semibold text-steel-base">
-              {totalItems}
-            </span>
+          {[
+            ["/historia", "Nuestra historia"],
+            ["/#era", "Una nueva era"],
+            ["/#catalogo", "Catálogo"],
+            ["/#como-comprar", "Cómo comprar"],
+            ["/mayoreo", "Mayoreo"],
+            ["/contacto", "Contacto"],
+          ].map(([url, label]) => (
+            <a className="hover:text-brass" key={url} href={url}>
+              {label}
+            </a>
+          ))}
+          {process.env.NEXT_PUBLIC_WHATSAPP && (
+            <a
+              className="text-brass"
+              href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp ↗
+            </a>
           )}
+        </nav>
+        <button
+          className="ml-auto p-1 text-xs lg:hidden"
+          aria-controls="menu"
+          aria-expanded={menu}
+          onClick={() => setMenu(!menu)}
+        >
+          {menu ? "Cerrar" : "Menú"}
+        </button>
+        <button
+          onClick={() => {
+            setMenu(false);
+            setAbierto(true);
+          }}
+          className="border border-brass/60 px-2 py-3 text-xs text-brass hover:bg-steel-panel sm:px-5 sm:text-sm"
+        >
+          Carrito <span className="ml-1 border-l border-brass/40 pl-2">{totalItems}</span>
         </button>
       </div>
     </header>

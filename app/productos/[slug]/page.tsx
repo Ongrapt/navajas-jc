@@ -1,3 +1,4 @@
+import { GaleriaModelo } from "@/components/GaleriaModelo";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -52,21 +53,16 @@ export default function Ficha({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, "\\u003c") }} />
       <Header />
-      <main className="mx-auto max-w-6xl px-5 pb-14 pt-7">
+      <main className="marco pb-14 pt-7">
         <nav aria-label="Ruta de navegación" className="mb-6 text-sm text-bone-dim">
           <a href="/#catalogo" className="text-brass hover:underline">Catálogo</a> / {p.nombre}
         </nav>
         <article className="grid items-start gap-7 md:grid-cols-2 md:gap-12">
-          {p.imagen && (
-            <a href={p.imagen} aria-label={`Ampliar fotografía de ${p.nombre}`} className="block cursor-zoom-in">
-              <img src={p.imagen} alt={`Navaja ${p.nombre} de doble filo`} className="aspect-square w-full border border-steel-line object-contain" />
-              <span className="mt-2 block text-center text-xs text-bone-dim">Ampliar fotografía</span>
-            </a>
-          )}
+          {p.imagen && <GaleriaModelo slug={p.slug} nombre={p.nombre} imagen={p.imagen} />}
           <div className="min-w-0">
             <p className="text-xs uppercase tracking-[0.24em] text-brass">{p.linea}</p>
-            <h1 className="mt-2 font-display text-4xl uppercase text-bone">{p.nombre}</h1>
-            <p className="mt-4 text-sm leading-relaxed text-bone-dim">{p.descripcion}</p>
+            <h1 className="titulo mt-3">{p.nombre}</h1>
+            <p className="mt-4 font-serif text-lg leading-relaxed text-bone-dim">{p.descripcion}</p>
             <dl className="my-5 divide-y divide-steel-line border-y border-steel-line text-sm">
               {[
                 ["Material", p.material],
@@ -93,7 +89,7 @@ export default function Ficha({ params }: Props) {
         <section aria-labelledby="oficio" className="mt-12 grid gap-8 border-t border-steel-line pt-9 md:grid-cols-2 md:gap-12">
           <div>
             <p className="text-xs uppercase tracking-[0.24em] text-brass">Taller familiar · Desde 1955</p>
-            <h2 id="oficio" className="mt-3 font-display text-2xl uppercase text-bone">Tres generaciones de oficio</h2>
+            <h2 id="oficio" className="mt-3 font-display text-2xl text-bone">Tres generaciones de oficio</h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-bone-dim">
               En la familia Calleros seguimos forjando y afilando cada pieza a mano.
               {" "}{p.patentado
@@ -103,7 +99,7 @@ export default function Ficha({ params }: Props) {
             <a href="/#herencia" className="mt-4 inline-block text-sm text-brass underline underline-offset-4">Nuestra historia</a>
           </div>
           <div className="text-sm text-bone">
-            <h2 className="mb-3 font-display text-2xl uppercase">Preguntas sobre tu pedido</h2>
+            <h2 className="mb-3 font-display text-2xl">Preguntas sobre tu pedido</h2>
             {[
               ["¿Qué significan las líneas?", "Se suman a la pulgada de base. Por ejemplo, si eliges 2 líneas, la medida será una pulgada más 2 líneas. El precio por docena es el mismo para las cinco medidas."],
               ["¿Puedo confirmar la medida después?", "Sí. Deja seleccionada la opción de confirmar después de comprar. Te contactaremos por WhatsApp antes de fabricar tu pedido."],

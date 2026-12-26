@@ -67,6 +67,9 @@ function construirPayerYEnvio(c: CompradorEntrada) {
 }
 
 export async function POST(req: NextRequest) {
+  if (process.env.NEXT_PUBLIC_VISTA_PREVIA === "1") {
+    return NextResponse.json({ error: "Vista previa sin pagos." }, { status: 403 });
+  }
   const token = process.env.MP_ACCESS_TOKEN;
   if (!token || token.startsWith("APP_USR-xxxx")) {
     return NextResponse.json(

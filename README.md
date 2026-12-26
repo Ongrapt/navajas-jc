@@ -1,8 +1,15 @@
 # Navajas Javier Calleros — Tienda en línea
 
-Tienda de 12 productos hecha en **Next.js 14** con carrito y cobro vía
+Tienda hecha en **Next.js 14** con carrito y cobro vía
 **Mercado Pago (Checkout Pro)**. El cliente paga en el entorno seguro de
 Mercado Pago, así que este sitio **nunca maneja datos de tarjeta**.
+
+## Vista previa local de la versión 2.0
+
+Con las dependencias instaladas y el entorno configurado, ejecuta `npm run preview:v2` desde la raíz del proyecto. Cuando termine la compilación, abre [la tienda local](http://127.0.0.1:3020). Detén el servidor con Ctrl+C antes de volver a compilar.
+
+Esta vista bloquea el inicio de pagos en el navegador y en la API. La consulta de cobertura puede solicitar tarifas reales al proveedor de envíos.
+
 
 ---
 

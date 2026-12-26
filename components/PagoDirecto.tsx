@@ -10,9 +10,9 @@ import { FormularioPago } from "@/components/FormularioPago";
 // Link de pago directo de un modelo (/pagar/[slug]): el cliente elige medida
 // y cantidad aquí mismo y paga, sin pasar por el catálogo ni el carrito.
 // No toca el carrito guardado del navegador.
-export function PagoDirecto({ producto }: { producto: Producto }) {
+export function PagoDirecto({ producto, inicial = 1 }: { producto: Producto; inicial?: number }) {
   const [medida, setMedida] = useState<string>(MEDIDA_PENDIENTE);
-  const [cantidad, setCantidad] = useState(1);
+  const [cantidad, setCantidad] = useState(inicial);
 
   const items = [{ producto, medida, cantidad }];
   const { precios, ahorro } = cotizarProductos(items);

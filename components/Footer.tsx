@@ -42,6 +42,8 @@ export function Footer() {
           </div>
         </div>
         <nav aria-label="Atención" className="mt-8 flex flex-wrap justify-center gap-5 text-brass">
+          <a href="/historia">Nuestra historia</a>
+          <a href="/mayoreo">Mayoreo</a>
           <a href="/contacto">Contacto</a>
           <a href="/politica-de-devolucion">Cambios y devoluciones</a>
           <a href="/politica-de-privacidad">Privacidad</a>

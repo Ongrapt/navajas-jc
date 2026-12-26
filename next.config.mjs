@@ -13,7 +13,7 @@ const anteriores = {
   "/destacados": "/#catalogo",
   "/12-navajas-m35": "/#coleccion-m35",
   "/como-comprar": "/#como-comprar",
-  "/quienes-somos": "/#herencia",
+  "/quienes-somos": "/historia",
   "/carrito": "/checkout",
   "/navaja-cobra": "/productos/cobra",
   "/productos/navaja-cobra1": "/productos/cobra",

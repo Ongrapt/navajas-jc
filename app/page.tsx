@@ -1,3 +1,4 @@
+import { obtenerProductosVisibles } from "@/lib/productos";
 import { organizacion, paginaPublica } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -29,7 +30,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Catalogo />
+        <Catalogo productos={obtenerProductosVisibles()} />
         <Herencia />
         <ComoComprar />
         <VentaMayoreo />

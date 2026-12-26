@@ -10,7 +10,7 @@ type CarritoCtx = {
   totalItems: number;
   abierto: boolean;
   setAbierto: (v: boolean) => void;
-  agregar: (p: Producto, medida: string) => void;
+  agregar: (p: Producto, medida: string, cantidad?: number) => void;
   quitar: (slug: string, medida: string) => void;
   cambiarCantidad: (slug: string, medida: string, cantidad: number) => void;
   vaciar: () => void;
@@ -33,6 +33,7 @@ function esItemValido(i: unknown): i is ItemCarrito {
 
 export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<ItemCarrito[]>([]);
+  const [restaurado, setRestaurado] = useState(false);
   const [abierto, setAbierto] = useState(false);
 
   // Cargar de localStorage al montar. Los renglones de un carrito viejo sin
@@ -50,26 +51,27 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
           })
         );
     } catch {}
+    setRestaurado(true);
   }, []);
 
   // Persistir en cada cambio
   useEffect(() => {
     try {
-      localStorage.setItem(CLAVE, JSON.stringify(items));
+      if (restaurado) localStorage.setItem(CLAVE, JSON.stringify(items));
     } catch {}
-  }, [items]);
+  }, [items, restaurado]);
 
   // Cada renglón del carrito se identifica por slug + medida: el mismo
   // modelo en dos medidas distintas son dos renglones separados.
-  const agregar = useCallback((p: Producto, medida: string) => {
+  const agregar = useCallback((p: Producto, medida: string, cantidad = 1) => {
     setItems((prev) => {
       const existe = prev.find((i) => i.producto.slug === p.slug && i.medida === medida);
       if (existe) {
         return prev.map((i) =>
-          i.producto.slug === p.slug && i.medida === medida ? { ...i, cantidad: i.cantidad + 1 } : i
+          i.producto.slug === p.slug && i.medida === medida ? { ...i, cantidad: i.cantidad + cantidad } : i
         );
       }
-      return [...prev, { producto: p, medida, cantidad: 1 }];
+      return [...prev, { producto: p, medida, cantidad }];
     });
     setAbierto(true);
   }, []);

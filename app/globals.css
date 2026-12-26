@@ -4,23 +4,73 @@
 
 :root {
   color-scheme: dark;
-  --font-display: "Anton", sans-serif;
+  --font-display: "Bodoni Moda", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
 }
 
-html, body {
-  background-color: #17191B;
-  color: #ECE7DD;
+html,
+body {
+  background-color: #100f0e;
+  color: #fff5e6;
 }
 
 ::selection {
-  background: #C39A4E;
-  color: #17191B;
+  background: #c39a4e;
+  color: #100f0e;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .titulo {
+    @apply font-display text-4xl leading-tight tracking-tight sm:text-6xl;
+  }
+  .etiqueta {
+    @apply text-[11px] uppercase tracking-[0.22em] text-brass;
+  }
+  .accion {
+    @apply inline-flex min-h-12 items-center justify-center bg-brass px-5 py-3 text-sm font-semibold text-steel-base transition hover:bg-brass-bright disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .marco {
+    @apply mx-auto w-[90%] max-w-[1350px];
+  }
+}
+:focus-visible {
+  outline: 2px solid #edbc85;
+  outline-offset: 3px;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+:where(section, article)[id] {
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 640px) {
+  input:not([type="radio"]),
+  select {
+    font-size: 16px !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparecer {
+    from {
+      opacity: 0.2;
+      transform: translateY(8px);
+    }
+  }
+  .entrada {
+    animation: aparecer 0.38s ease both;
+  }
+  @supports (animation-timeline: view()) {
+    .revelar {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
   }
 }

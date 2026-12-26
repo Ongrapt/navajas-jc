@@ -36,8 +36,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function PagarPage({ params }: { params: { slug: string } }) {
+export default function PagarPage({ params, searchParams }: { params: { slug: string }; searchParams: { docenas?: string } }) {
   const producto = buscarProducto(params.slug);
   if (!producto || producto.oculto) notFound();
-  return <PagoDirecto producto={producto} />;
+  const n = Number(searchParams.docenas);
+  const inicial = Number.isInteger(n) && n >= 1 && n <= 99 ? n : 1;
+  return <PagoDirecto producto={producto} inicial={inicial} />;
 }

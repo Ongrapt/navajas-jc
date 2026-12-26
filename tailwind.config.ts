@@ -9,22 +9,22 @@ const config: Config = {
     extend: {
       colors: {
         steel: {
-          base: "#17191B",
-          panel: "#202325",
-          line: "#333739",
+          base: "#100f0e",
+          panel: "#1e1b18",
+          line: "#453b33",
         },
         bone: {
-          DEFAULT: "#ECE7DD",
-          dim: "#9AA0A2",
+          DEFAULT: "#fff5e6",
+          dim: "#cabeb1",
         },
         brass: {
-          DEFAULT: "#C39A4E",
-          bright: "#D8B871",
+          DEFAULT: "#edbc85",
+          bright: "#ffcf99",
         },
-        oxblood: "#7E2A22",
+        oxblood: "#ffa69e",
       },
       fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-body)", "sans-serif"],
       },
     },

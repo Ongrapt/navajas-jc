@@ -4,7 +4,7 @@ import { sitio } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    "/", "/mayoreo", "/contacto", "/politica-de-devolucion", "/politica-de-privacidad",
+    "/", "/historia", "/mayoreo", "/contacto", "/politica-de-devolucion", "/politica-de-privacidad",
     ...obtenerProductosVisibles().map(p => `/productos/${p.slug}`),
   ].map(ruta => ({ url: sitio + ruta }));
 }

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "preview:v2": "NEXT_PUBLIC_VISTA_PREVIA=1 next build && NEXT_PUBLIC_VISTA_PREVIA=1 next start -H 127.0.0.1 -p 3020",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
