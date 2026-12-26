@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La colección · Javier Calleros</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&display=swap');
+*{box-sizing:border-box}
+:root{--ink:#100f0e;--gold:#e9b47e;--paper:#fff5e6;--muted:#c7bcae;--rule:1px solid #ead2b42e;--serif:'Bodoni Moda',Georgia,serif}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.55 Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}button,a,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}
+button:hover,a:hover{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(90%,1350px);margin:auto}.row,header,.bar,.count{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:18px 5%;border-bottom:var(--rule)}.brand{font:500 25px/1.15 var(--serif);letter-spacing:-1px;text-align:center}
+small,.label{display:block;text-transform:uppercase;color:var(--gold);font:11px/1.5 Arial,sans-serif;letter-spacing:.17em}
+small{font-size:9px;letter-spacing:.4em;margin-top:5px}
+.bag{padding:10px 16px;border:1px solid #dfb88b80;color:var(--gold);font-size:14px}.bag b{border-left:var(--rule);padding-left:12px;margin-left:8px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:500 1em/1.18 var(--serif);letter-spacing:-.04em}h1{font-size:clamp(46px,6vw,92px);margin:10px 0}h2{font-size:34px}h3{font-size:clamp(24px,2.5vw,38px)}
+em{color:var(--gold)}p{color:var(--muted)}.intro{padding:46px 0 26px;align-items:flex-end}.intro p{max-width:30ch;margin-bottom:12px}
+.bar{border-block:var(--rule);padding:16px 0;flex-wrap:wrap;font-size:14px}.filters{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted)}
+.filters [aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:7px}
+input,select{font:inherit;color:inherit;border:var(--rule);background:#1b1917;padding:11px 14px;min-width:0}input{max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 28px;padding:30px 0 64px}
+.card{min-width:0;animation:enter .35s both}.picture{display:block;overflow:hidden;background:#211f1b}
+img{display:block;width:100%;object-fit:contain}.picture img{aspect-ratio:1;transition:transform .55s}
+.picture:hover img{transform:scale(1.035)}.card .label{margin:16px 0 6px}.card p{font-size:14px;margin-top:8px}
+.add,.primary{background:var(--gold);color:var(--ink);font-weight:bold}.add{border-radius:50%;width:40px;height:40px;flex:none;font-size:24px;font-weight:400}
+.primary{display:block;text-align:center;padding:15px;width:100%}.add:hover,.primary:hover{color:#100f0e;background:#ffce9a}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:#201c18;align-items:center}
+.feature .copy{padding:clamp(22px,4vw,64px)}.feature h2{font-size:clamp(52px,6vw,94px);margin:8px 0 18px}
+.feature p,.detail p{font:18px/1.6 Georgia,serif;margin-bottom:20px}.feature .row{margin-top:22px;flex-wrap:wrap}
+.feature img{max-height:510px;object-fit:contain;background:#0b0908}
+.gold{color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+.back{display:inline-block;margin:25px 0;color:var(--gold)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start;margin-bottom:50px}.detail>div{min-width:0}
+.detail h1{font-size:clamp(44px,5vw,78px);margin-bottom:18px}.detail figure{margin:0;text-align:center}
+.detail figure button{cursor:zoom-in;display:block;width:100%;color:var(--muted);font-size:13px}.detail figure img{margin-bottom:10px}
+dl{font-size:14px;margin:20px 0}dl .row{border-top:var(--rule);padding:10px 0}dt{color:var(--muted)}dd{text-align:right;margin:0}
+.price{font-size:25px}.detail .note,.note{font:14px/1.55 Arial,sans-serif;color:var(--muted);margin:10px 0 18px}
+select{width:100%;margin:8px 0 16px}.count{gap:0;border:var(--rule);width:max-content;font-size:14px}.count button{width:40px;height:40px;font-size:20px}.count span{padding:0 10px}
+footer{padding:24px 5%;border-top:var(--rule);color:var(--muted);font-size:13px}
+dialog{background:#171513;color:var(--paper);border:var(--rule);padding:0}
+dialog::backdrop{background:#000b}#cart{margin:0 0 0 auto;width:min(100%,490px);max-width:100%;height:100dvh;max-height:100dvh}
+#cart[open]{display:flex;flex-direction:column;animation:slide .24s both}
+#cart>div{padding:22px}#lines{overflow:auto;flex:1;border-block:var(--rule)}.line{display:grid;grid-template-columns:68px 1fr;gap:14px;padding:20px 0;border-bottom:var(--rule)}
+.line h3{font-size:24px}.line .row{flex-wrap:wrap}.line .count{margin:10px 0}.line p,.line button.del{font-size:13px}.del{text-decoration:underline;color:var(--muted)}
+.close{font-size:28px;padding:0 6px}#photo{background:#0a0908}#photo img{max-height:85dvh}#photo button{position:absolute;right:8px;top:8px;background:#111;color:white;width:44px}
+@keyframes enter{from{transform:translateY(7px);opacity:.3}}@keyframes slide{from{transform:translateX(100%)}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}.detail,.feature{grid-template-columns:1fr}.intro{display:block;padding-top:26px}.intro p{max-width:none}.filters{gap:14px}.brand{font-size:20px}header>a:nth-child(2){display:none}.bar input{width:100%}.detail figure img{max-height:60vh}.feature .copy{padding:24px}.feature img{max-height:65vh}.bar{gap:20px}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}.bag{padding:9px 11px}.line{grid-template-columns:54px 1fr}#cart>div{padding:16px}.row{flex-wrap:wrap}.feature .row{gap:22px}.detail p{font-size:16px}.detail .note{font-size:14px}.price{font-size:21px}.filters{font-size:13px}.label{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><a class="brand" href="Memoria%20de%20la%20forja.html">Javier Calleros<small>Navajas · 1955</small></a><a href="Memoria%20de%20la%20forja.html#era">Una nueva era</a><button class="bag">Carrito <b>0</b></button></header>
+<main class="wrap">
+<section id="collection">
+<div class="intro row"><div><span class="label">Taller familiar · México</span><h1>La <em>colección</em></h1></div><p>Precios en pesos mexicanos por docena de 12 piezas. Envío por separado.</p></div>
+<div class="bar"><div class="filters"></div><input type="search" aria-label="Buscar modelo" placeholder="Buscar modelo…"></div>
+<div class="grid"></div>
+</section>
+<section id="sheet" hidden></section>
+</main>
+<footer class="row"><a href="Memoria%20de%20la%20forja.html">← Volver a la portada</a><span>Vista previa · Sin cobros</span></footer>
+<dialog id="cart" aria-labelledby="title"><div class="row"><h2 id="title">Tu carrito</h2><button class="close" aria-label="Cerrar carrito">×</button></div><div id="lines"></div><div id="totals"></div></dialog>
+<dialog id="photo" aria-label="Fotografía ampliada"><img alt=""><button class="close" aria-label="Cerrar fotografía">×</button></dialog>
+<script>
+/* DATOS */
+const $=s=>document.querySelector(s),money=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(n/100);
+const model=id=>productos.find(p=>p.slug===id),key='calleros-v2-demo';
+let cart=[],filter='Todos',quantity=1,scroll=0;
+try{cart=JSON.parse(localStorage.getItem(key)||'[]').filter(i=>model(i.slug)&&medidas.includes(i.medida)&&Number.isSafeInteger(i.cantidad)&&i.cantidad>0)}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(cart))}catch{}
+ $('.bag b').textContent=cart.reduce((a,i)=>a+i.cantidad,0)
+}
+function add(slug,medida=medidas[0],cantidad=1){
+ const old=cart.find(i=>i.slug===slug&&i.medida===medida);
+ if(old)old.cantidad+=cantidad;else cart.push({slug,medida,cantidad});
+ save();openCart()
+}
+function count(n,k){return '<div class="count"><button data-k="'+k+'" data-d="-1" aria-label="Una docena menos" '+(n===1?'disabled':'')+'>−</button><span>'+n+(n===1?' docena':' docenas')+'</span><button data-k="'+k+'" data-d="1" aria-label="Una docena más">+</button></div>'}
+function openCart(review=false){
+ if(!$('#sheet').hidden && model(location.hash.slice(1)))updatePrice(model(location.hash.slice(1)));
+ const items=cart.map(i=>({...i,producto:model(i.slug)}));
+ const {precios,ahorro,totalCentavos}=cotizarProductos(items);
+ $('#title').textContent=review?'Resumen':'Tu carrito';
+ $('#lines').innerHTML=items.map(({producto:p,medida,cantidad:n},k)=>`<div class="line"><img src="${p.imagen}" alt=""><div><h3>${p.nombre}</h3><p>${medida}</p><p>${money(precios[k])} por docena</p><div class="row">${review?n+(n===1?' docena':' docenas'):count(n,k)}<strong>${money(n*precios[k])}</strong></div>${review?'':'<button class="del" data-del="'+k+'">Quitar</button>'}</div></div>`).join('')||'<p>Tu carrito está vacío.</p>';
+ $('#totals').innerHTML=items.length?`${ahorro?'<p class="label">Mayoreo M35 · Ahorras '+money(ahorro)+'</p>':''}<div class="row price">Subtotal <strong>${money(totalCentavos)}</strong></div><p class="note">Envío pendiente de cotizar. Esta vista previa no genera pedidos ni cobros.</p><button class="primary" id="review">${review?'Editar carrito':'Revisar pedido'}</button>`:'<button class="primary" id="return">Ver colección</button>';
+ if(items.length)$('#review').onclick=()=>openCart(!review);else $('#return').onclick=()=>{$('#cart').close();location.hash='catalogo'};
+ if(!$('#cart').open)$('#cart').showModal()
+}
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function list(){
+ const lines=['Todos',...new Set(productos.map(p=>p.linea))];
+ $('.filters').innerHTML=lines.map(l=>`<button aria-pressed="${l===filter}">${l}</button>`).join('');
+ const query=normalize($('input').value.trim());
+ const found=productos.filter(p=>(filter==='Todos'||p.linea===filter)&&normalize(p.nombre).includes(query));
+ $('.grid').innerHTML=found.map(p=>p.patentado?`
+ <article class="feature"><a href="#cobra"><img src="${destacado}" alt="Cobra sobre el yunque"></a><div class="copy"><span class="label">Diseño patentado · S705</span><h2><a href="#cobra">Cobra</a></h2><p>${p.descripcion}</p><a href="Cobra.html" class="gold">Galería de Cobra ↗</a><div class="row"><span>${money(p.precio)} / docena</span><a class="gold" href="#cobra">Ver ficha →</a></div></div></article>`:`
+ <article class="card"><a class="picture" href="#${p.slug}"><img loading="lazy" src="${p.imagen}" alt="${p.nombre}"></a><span class="label">${p.linea}</span><div class="row"><h3><a href="#${p.slug}">${p.nombre}</a></h3><button class="add" data-add="${p.slug}" aria-label="Agregar una docena de ${p.nombre} con medida pendiente">+</button></div><p>${money(p.precio)} / docena</p><a class="gold" href="#${p.slug}">Ver ficha →</a></article>`).join('')||'<div><p>No hay coincidencias.</p><button class="gold" id="reset">Mostrar todos</button></div>'
+}
+function updatePrice(p){
+ const previas=cart.reduce((n,i)=>n+(i.slug==='m35'?i.cantidad:0),0);
+ const amount=precioPorDocena(p,quantity+previas);
+ $('#price').textContent=money(amount*quantity);
+ $('#unit').textContent=money(amount)+' por docena'+(amount<p.precio?' · 20% aplicado':'');
+ $('#qty').innerHTML=count(quantity,'sheet')
+}
+function route(){
+ const p=model(location.hash.slice(1));
+ if(!p){$('#collection').hidden=false;$('#sheet').hidden=true;window.scrollTo(0,scroll);return}
+ if(!$('#collection').hidden)scroll=window.scrollY;
+ $('#collection').hidden=true;$('#sheet').hidden=false;quantity=1;
+ $('#sheet').innerHTML=`<a class="back" href="#catalogo">← La colección</a><div class="detail"><figure><button id="zoom"><img src="${p.patentado?destacado:p.imagen}" alt="${p.nombre}">Ampliar fotografía ⛶</button></figure><div>
+ <span class="label">${p.linea} · Javier Calleros</span><h1>${p.nombre}</h1><p>${p.descripcion}</p>${p.patentado?'<a class="gold" href="Cobra.html">Recorrer la galería ↗</a>':''}
+ <dl><div class="row"><dt>Material</dt><dd>${p.material}</dd></div><div class="row"><dt>Medida</dt><dd>${p.medida}</dd></div></dl>
+ <label>Medida opcional<select>${medidas.map(m=>'<option>'+m+'</option>').join('')}</select></label>
+ <div class="row"><div id="qty"></div><strong class="price" id="price"></strong></div>
+ <p class="note" id="unit"></p>${p.slug==='m35'?'<p class="note">20% desde 3 docenas del modelo M35. Puedes combinar medidas en el carrito.</p>':''}
+ <button class="primary" id="buy">Agregar al carrito</button><p class="note">${p.tiempoProduccion} El envío se cobra aparte.</p></div></div>`;
+ updatePrice(p);$('#buy').onclick=()=>add(p.slug,$('select').value,quantity);
+ $('#zoom').onclick=()=>{$('#photo img').src=$('#zoom img').src;$('#photo img').alt=p.nombre;$('#photo').showModal()};
+ window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.matches('.filters button')){filter=b.textContent;list()}
+ if(b.id==='reset'){filter='Todos';$('input').value='';list()}
+ if(b.matches('.close'))b.closest('dialog').close();
+ if(b.dataset.add)add(b.dataset.add);
+ if(b.dataset.del!==undefined){cart.splice(+b.dataset.del,1);save();openCart()}
+ if(b.dataset.d){
+  const delta=Number(b.dataset.d),k=b.dataset.k;
+  if(k==='sheet'){quantity+=delta;updatePrice(model(location.hash.slice(1)))}
+  else{cart[k].cantidad+=delta;save();openCart()}
+ }
+});
+$('.bag').onclick=()=>openCart();$('input').oninput=list;
+window.addEventListener('hashchange',route);save();list();route()
+</script>
+</html>
